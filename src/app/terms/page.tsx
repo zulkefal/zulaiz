@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+/*
+  noindex, follow on purpose: the page is still a template with placeholder
+  prompts, so it should not be in search results until the real policy text
+  is written. Remove noindex once it is.
+*/
+export const metadata: Metadata = pageMetadata({
   title: "Terms",
   description:
     "The terms that govern use of the zulaiz.com website and the customer support services Zulaiz provides to clients.",
-  alternates: { canonical: "/terms/" },
-  robots: { index: false },
-};
+  path: "/terms",
+  noindex: true,
+});
 
 export default function TermsPage() {
   return (

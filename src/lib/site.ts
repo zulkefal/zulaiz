@@ -560,7 +560,7 @@ export const services: Service[] = [
     summary:
       "Enrolment questions, login and access problems, and in-policy refund requests for coaches and course platforms, handled before a stuck student gives up.",
     metaDescription:
-      "Student support for coaches and course platforms. Enrolment questions, access problems and refund requests answered inside Teachable, Kajabi, Thinkific or Skool.",
+      "Student support for coaches and course platforms: enrolment, access problems and refund requests answered inside Teachable, Kajabi, Thinkific or Skool.",
     icon: "graduation",
     image: {
       src: "/images/banner-student-support.jpg",

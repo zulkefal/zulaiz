@@ -15,7 +15,7 @@ import { Container, Heading } from "@/components/ui";
 
 const title = "Outsourced Customer Support Services";
 const description =
-  "Customer support for ecommerce brands, rental hosts and course creators, plus Virtual Assistance for the admin. Named human agents in your tools, $7 an hour.";
+  "Customer support for ecommerce brands, rental hosts and course creators, plus Virtual Assistance for admin. Named human agents in your tools, $7 an hour.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/services" });
 

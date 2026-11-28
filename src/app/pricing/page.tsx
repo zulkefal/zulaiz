@@ -10,9 +10,9 @@ import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, Heading } from "@/components/ui";
 
-const title = "Customer Support Outsourcing Pricing from $7/hr";
+const title = "Customer Support Pricing from $7 an Hour";
 const description =
-  "$8 an hour for 10 hours a week, $7 from 20 hours a week. From $320 a month, or 500 tickets for $350, every channel included, and the first five days are free.";
+  "$8 an hour for 10 hours a week, $7 from 20 hours. From $320 a month or 500 tickets for $350, every channel included and the first five days free.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/pricing" });
 

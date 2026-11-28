@@ -9,11 +9,11 @@ export function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <Heading as="h1" size="xl" className="max-w-[20ch]">
-              We don’t just answer messages. We take care of people.
+              Customer support that takes care of people, not just messages.
             </Heading>
             <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted">
-              Real people handling your emails, live chats, WISMO, guest
-              messages and student enquiries, so your customers get the help
+              Real people running your <strong className="font-semibold text-text">customer support</strong>:
+              emails, live chats, WISMO, guest messages and student enquiries, so your customers get the help
               they need without everything landing on your plate.
             </p>
 

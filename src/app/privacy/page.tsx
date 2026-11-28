@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+/*
+  noindex, follow on purpose: the page is still a template with placeholder
+  prompts, so it should not be in search results until the real policy text
+  is written. Remove noindex once it is.
+*/
+export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description:
     "How Zulaiz collects, uses and retains personal data from this website and from the client helpdesks we work inside.",
-  alternates: { canonical: "/privacy/" },
-  robots: { index: false },
-};
+  path: "/privacy",
+  noindex: true,
+});
 
 export default function PrivacyPage() {
   return (

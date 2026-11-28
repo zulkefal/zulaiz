@@ -35,7 +35,7 @@ export function IntegrationStrip() {
               >
                 <Image
                   src={brand.logo}
-                  alt={duplicate ? "" : brand.name}
+                  alt={`${brand.name} logo`}
                   width={28}
                   height={28}
                   unoptimized

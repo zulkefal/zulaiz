@@ -129,7 +129,7 @@ export function ToolOrbit({
                     {t.logo ? (
                       <Image
                         src={t.logo}
-                        alt=""
+                        alt={`${t.name} logo`}
                         width={22}
                         height={22}
                         unoptimized

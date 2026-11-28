@@ -13,11 +13,12 @@ import { ContactSection } from "@/components/home/contact-section";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { Container, Heading, TextLink } from "@/components/ui";
 
+const homeTitle = "Zulaiz | Outsourced Customer Support from $7/hr";
 const homeDescription =
-  "Customer support for ecommerce brands, rental hosts and course creators. Email, live chat, WISMO and student enquiries by named human agents, from $7 an hour.";
+  "Outsourced customer support for ecommerce brands, rental hosts and course creators. Named human agents on email, live chat and WISMO from $7 an hour.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Zulaiz | Customer support for ecommerce, rentals and courses",
+  title: homeTitle,
   description: homeDescription,
   path: "/",
 });
@@ -30,7 +31,7 @@ export default function HomePage() {
         data={graph(
           webPageNode({
             path: "/",
-            name: "Zulaiz | Customer support for ecommerce, rentals and courses",
+            name: homeTitle,
             description: homeDescription,
             image: "/images/og.jpg",
             hasBreadcrumb: false,

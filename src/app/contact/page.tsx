@@ -8,7 +8,7 @@ import { callExpectations, site } from "@/lib/site";
 import { DemoForm } from "@/components/demo-form";
 import { Container, Heading } from "@/components/ui";
 
-const title = "Contact Us: Start a Free Customer Support Trial";
+const title = "Contact Us: Start a Free Support Trial";
 const description =
   "Start five free days of customer support on any service, or book a thirty-minute consultation. We reply within a few hours with hours, coverage and cost.";
 

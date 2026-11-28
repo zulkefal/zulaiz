@@ -19,28 +19,53 @@ export function canonicalPath(path: string) {
   a rel="canonical" at all. Paths are relative: Next resolves them against
   metadataBase, which is set from site.url in the root layout.
 */
+/* The site card. Width, height and alt let platforms lay out the preview
+   before the image has downloaded. */
+const ogImage = {
+  url: "/images/og.jpg",
+  width: 1730,
+  height: 909,
+  alt: "Parcels on a conveyor in a dimly lit fulfilment warehouse",
+};
+
 export function pageMetadata({
   title,
   description,
   path,
+  noindex = false,
 }: {
   title: string;
   description: string;
   path: string;
+  /* Keeps the page out of the index while its links are still followed. */
+  noindex?: boolean;
 }): Metadata {
   const url = canonicalPath(path);
+  /* The root layout's "%s | Zulaiz" template only applies to <title>, so
+     the social title gets the brand added here to match it. A title that
+     already carries the brand is left as it is. */
+  const socialTitle = title.includes("Zulaiz") ? title : `${title} | Zulaiz`;
   return {
     title,
     description,
     alternates: { canonical: url },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     /*
       Next replaces a parent's openGraph object rather than merging into it,
       so without images here every page lost the og:image the root layout
       sets. The site card is repeated so link previews keep their picture.
     */
-    openGraph: { title, description, url, images: ["/images/og.jpg"] },
+    openGraph: {
+      type: "website",
+      siteName: "Zulaiz",
+      locale: "en_US",
+      title: socialTitle,
+      description,
+      url,
+      images: [ogImage],
+    },
     /* Same story for the Twitter card: set per page or every page shows the
        site-level title and description. */
-    twitter: { card: "summary_large_image", title, description, images: ["/images/og.jpg"] },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images: [ogImage.url] },
   };
 }
