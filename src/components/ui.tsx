@@ -48,11 +48,13 @@ export function Heading({
   as: Tag = "h2",
   size = "lg",
   className = "",
+  id,
   children,
 }: {
   as?: "h1" | "h2" | "h3";
   size?: "xl" | "lg" | "md";
   className?: string;
+  id?: string;
   children: ReactNode;
 }) {
   /* Display steps wait for their breakpoint: at lg the content column is only
@@ -63,7 +65,11 @@ export function Heading({
     lg: "text-[2rem] leading-[1.1] sm:text-[2.75rem] sm:leading-[1.08] font-semibold",
     md: "text-2xl sm:text-[1.75rem] font-semibold",
   }[size];
-  return <Tag className={`${scale} ${className}`}>{children}</Tag>;
+  return (
+    <Tag id={id} className={`${scale} ${className}`}>
+      {children}
+    </Tag>
+  );
 }
 
 export function Lead({

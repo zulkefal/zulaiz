@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import { faqs } from "@/lib/site";
+import { outreachFaqs } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { faqNode, graph, ids, webPageNode } from "@/lib/schema";
 import { JsonLd } from "@/components/json-ld";
 import { Hero } from "@/components/home/hero";
-import { IntegrationStrip } from "@/components/home/integration-strip";
-import { StatBand } from "@/components/home/stat-band";
-import { ServicesBento } from "@/components/home/services-bento";
-import { OnboardingTrack } from "@/components/home/onboarding-track";
-import { PricingPreview } from "@/components/home/pricing-preview";
+import { CaseStudy } from "@/components/case-study";
+import { OutreachServices } from "@/components/home/outreach-services";
+import { HowItWorks } from "@/components/how-it-works";
 import { ContactSection } from "@/components/home/contact-section";
 import { FaqAccordion } from "@/components/faq-accordion";
-import { Container, Heading, TextLink } from "@/components/ui";
+import { Container, Heading } from "@/components/ui";
 
-const homeTitle = "Zulaiz | Outsourced Customer Support from $7/hr";
+const homeTitle = "Zulaiz | LinkedIn Outreach for B2B Companies";
 const homeDescription =
-  "Outsourced customer support for ecommerce brands, rental hosts and course creators. Named human agents on email, live chat and WISMO from $7 an hour.";
+  "LinkedIn outreach that starts conversations with your buyers. We find decision-makers, send every request by hand and message everyone who accepts.";
 
 export const metadata: Metadata = pageMetadata({
   title: homeTitle,
@@ -23,10 +21,15 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
+/*
+  Outreach is the main business. The support stats, tool logos and pricing
+  that used to sit here now live on the support pages and /pricing/, which
+  are listed under "Other services".
+*/
 export default function HomePage() {
   return (
     <>
-      {/* The FAQ node mirrors the six questions rendered further down. */}
+      {/* The FAQ node mirrors the questions rendered further down. */}
       <JsonLd
         data={graph(
           webPageNode({
@@ -37,30 +40,20 @@ export default function HomePage() {
             hasBreadcrumb: false,
             mainEntity: ids.organization,
           }),
-          faqNode("/", faqs.slice(0, 6)),
+          faqNode("/", outreachFaqs),
         )}
       />
       <Hero />
-      <IntegrationStrip />
-      <StatBand />
-      <ServicesBento />
-      <PricingPreview />
-      <OnboardingTrack />
+      <CaseStudy />
+      <OutreachServices />
+      <HowItWorks />
 
-      {/*
-        Stacked rather than a left-heading split. The onboarding section above
-        already uses that layout, and two in a row read as the same section
-        twice.
-      */}
       <section className="border-b border-line py-24 sm:py-32">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <Heading className="max-w-[24ch]">
-              The questions we get on every first call.
-            </Heading>
-            <TextLink href="/pricing">See all eight answers</TextLink>
-          </div>
-          <FaqAccordion items={faqs.slice(0, 6)} className="mt-12 max-w-[78ch]" />
+          <Heading className="max-w-[24ch]">
+            The questions we get on every first call.
+          </Heading>
+          <FaqAccordion items={outreachFaqs} className="mt-12 max-w-[78ch]" />
         </Container>
       </section>
 

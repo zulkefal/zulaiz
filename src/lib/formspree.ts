@@ -21,11 +21,9 @@ export function buildPayload(data: ContactInput) {
     email: data.email,
     company: data.company,
     website: data.website || "Not given",
-    // Joined rather than repeated so the notification email reads cleanly.
-    channels: data.channels.join(", "),
-    volume: data.volume,
-    message: data.message || "Not given",
-    _subject: `Trial request: ${data.company}`,
+    service: data.service,
+    target: data.target,
+    _subject: `Free leads request: ${data.company} (${data.service})`,
   };
 }
 

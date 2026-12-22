@@ -14,7 +14,8 @@ import {
   FORMSPREE_FORM_ID,
   type FieldErrors,
 } from "@/lib/formspree";
-import { channelOptions, volumeOptions, type ContactInput } from "@/lib/contact";
+import { serviceOptions, type ContactInput } from "@/lib/contact";
+import { site } from "@/lib/site";
 import { Button } from "@/components/ui";
 
 const FIELD_KEYS = [
@@ -22,9 +23,8 @@ const FIELD_KEYS = [
   "email",
   "company",
   "website",
-  "volume",
-  "channels",
-  "message",
+  "target",
+  "service",
 ] as const satisfies readonly (keyof ContactInput)[];
 
 const field =
@@ -61,7 +61,7 @@ function SubmitButton({ pending }: { pending: boolean }) {
           Sending
         </>
       ) : (
-        "Start free trial"
+        "Get 5 free leads"
       )}
     </Button>
   );
@@ -84,9 +84,8 @@ export function DemoForm() {
       email: form.get("email"),
       company: form.get("company"),
       website: form.get("website") || undefined,
-      volume: form.get("volume"),
-      channels: form.getAll("channels"),
-      message: form.get("message") || undefined,
+      target: form.get("target"),
+      service: form.get("service"),
     });
 
     if (!result.ok) {
@@ -104,8 +103,8 @@ export function DemoForm() {
         <CheckCircleIcon weight="duotone" aria-hidden className="size-9 text-accent" />
         <h2 className="mt-4 text-2xl font-semibold">Request received</h2>
         <p className="mt-3 max-w-[46ch] text-base leading-relaxed text-muted">
-          Thanks. We will reply within a few hours with two or three times
-          that work, plus the ticket audit questions we like to ask up front.
+          Thanks. We will reply by email, usually within a few hours, and ask
+          about anything in your target that is unclear.
         </p>
       </div>
     );
@@ -130,7 +129,7 @@ export function DemoForm() {
           className="flex items-start gap-2 rounded-input border border-accent-line bg-accent-soft px-4 py-3 text-sm text-text"
         >
           <WarningCircleIcon weight="fill" aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-          {formErrors[0].message} If this keeps happening, email hello@zulaiz.com
+          {formErrors[0].message} If this keeps happening, email {site.email}
           and we will pick it up from there.
         </p>
       ) : null}
@@ -166,7 +165,7 @@ export function DemoForm() {
         </div>
 
         <div className="grid content-start gap-2">
-          <Label htmlFor="company">Brand name</Label>
+          <Label htmlFor="company">Company</Label>
           <input
             id="company"
             name="company"
@@ -187,67 +186,49 @@ export function DemoForm() {
             autoComplete="url"
             className={field}
           />
-          <p className="text-sm text-subtle">Optional, but it speeds up the audit.</p>
+          <p className="text-sm text-subtle">Optional, but it helps us match your target.</p>
         </div>
       </div>
 
       <div className="grid content-start gap-2">
-        <Label htmlFor="volume">Monthly ticket volume</Label>
+        <Label htmlFor="target">Who do you want to reach?</Label>
+        <textarea
+          id="target"
+          name="target"
+          rows={4}
+          required
+          aria-invalid={!!err.target}
+          aria-describedby={err.target ? "target-error target-hint" : "target-hint"}
+          className={`${field} resize-y`}
+        />
+        <p id="target-hint" className="text-sm text-subtle">
+          Job titles, industries, company sizes and locations. For customer
+          support, tell us what your inbox looks like.
+        </p>
+        <FieldError id="target-error" message={err.target} />
+      </div>
+
+      <div className="grid content-start gap-2">
+        <Label htmlFor="service">Service needed</Label>
         <select
-          id="volume"
-          name="volume"
+          id="service"
+          name="service"
           defaultValue=""
           required
-          aria-invalid={!!err.volume}
-          aria-describedby={err.volume ? "volume-error" : undefined}
+          aria-invalid={!!err.service}
+          aria-describedby={err.service ? "service-error" : undefined}
           className={field}
         >
           <option value="" disabled>
-            Choose a range
+            Choose a service
           </option>
-          {volumeOptions.map((option) => (
+          {serviceOptions.map((option) => (
             <option key={option} value={option}>
               {option}
             </option>
           ))}
         </select>
-        <FieldError id="volume-error" message={err.volume} />
-      </div>
-
-      <fieldset className="grid gap-3">
-        <legend className="text-sm font-semibold text-text">
-          Channels you want covered
-        </legend>
-        <div className="grid gap-2.5 sm:grid-cols-2">
-          {channelOptions.map((channel) => (
-            <label
-              key={channel}
-              className="flex cursor-pointer items-center gap-2.5 text-base text-muted"
-            >
-              <input
-                type="checkbox"
-                name="channels"
-                value={channel}
-                className="size-4 accent-[var(--accent)]"
-              />
-              {channel}
-            </label>
-          ))}
-        </div>
-        <FieldError id="channels-error" message={err.channels} />
-      </fieldset>
-
-      <div className="grid content-start gap-2">
-        <Label htmlFor="message">Anything we should know</Label>
-        <textarea
-          id="message"
-          name="message"
-          rows={4}
-          className={`${field} resize-y`}
-        />
-        <p className="text-sm text-subtle">
-          Peak season dates, current helpdesk, what is going wrong today.
-        </p>
+        <FieldError id="service-error" message={err.service} />
       </div>
 
       <SubmitButton pending={state.submitting} />

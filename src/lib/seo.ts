@@ -25,7 +25,7 @@ const ogImage = {
   url: "/images/og.jpg",
   width: 1730,
   height: 909,
-  alt: "Parcels on a conveyor in a dimly lit fulfilment warehouse",
+  alt: "A laptop and an open notebook with a handwritten list of names on a light oak desk",
 };
 
 export function pageMetadata({

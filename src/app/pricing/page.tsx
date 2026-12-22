@@ -4,7 +4,7 @@ import { graph, webPageNode, faqNode, pricingServiceNode } from "@/lib/schema";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
-import { CTA, commitments, faqs, included, rate, rateNotes, ticketBundle, trial } from "@/lib/site";
+import { SUPPORT_CTA as CTA, commitments, faqs, included, rate, rateNotes, ticketBundle, trial } from "@/lib/site";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
@@ -251,6 +251,7 @@ export default function PricingPage() {
       </section>
 
       <CtaBand
+        cta={CTA}
         title="Not sure? Start with five free days."
         body="Two hours a day for five working days, on any service, no card and nothing to sign. Or send us three months of ticket exports first and we will come back with an hours estimate and what it costs, in writing."
       />

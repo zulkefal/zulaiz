@@ -58,6 +58,10 @@ export function organizationGraph() {
           availableLanguage: ["English"],
         },
         knowsAbout: [
+          "LinkedIn outreach",
+          "B2B lead generation",
+          "B2B appointment setting",
+          "B2B prospect lists",
           "Customer support outsourcing",
           "Ecommerce customer support",
           "Shopify customer service",
@@ -183,7 +187,7 @@ export function serviceNode(service: Service) {
       ? {
           audience: {
             "@type": "BusinessAudience",
-            audienceType: market.label.replace(/^For /, ""),
+            audienceType: market.audience ?? market.label.replace(/^For /, ""),
           },
         }
       : {}),
@@ -200,7 +204,10 @@ export function serviceNode(service: Service) {
         })),
       })),
     },
-    offers: hourlyOffer(path, service.pricing?.rate ?? rate.amount),
+    /* Outreach is quoted per client, so it carries no price at all. */
+    ...(service.quoteOnly
+      ? {}
+      : { offers: hourlyOffer(path, service.pricing?.rate ?? rate.amount) }),
   };
 }
 

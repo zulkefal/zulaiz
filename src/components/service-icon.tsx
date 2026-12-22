@@ -1,5 +1,10 @@
 import {
+  AddressBookIcon,
+  ArmchairIcon,
+  TagIcon,
   ArrowsClockwiseIcon,
+  CalendarCheckIcon,
+  LinkedinLogoIcon,
   ChatsCircleIcon,
   ClipboardTextIcon,
   EnvelopeSimpleIcon,
@@ -27,6 +32,11 @@ const map: Record<Service["icon"], Icon> = {
   storefront: StorefrontIcon,
   signature: SignatureIcon,
   key: KeyIcon,
+  linkedin: LinkedinLogoIcon,
+  calendar: CalendarCheckIcon,
+  contacts: AddressBookIcon,
+  armchair: ArmchairIcon,
+  tag: TagIcon,
 };
 
 export function ServiceIcon({

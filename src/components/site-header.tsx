@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { CaretDownIcon, ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
-import { CTA, doorsFor, markets, nav } from "@/lib/site";
+import { CTA, menuGroups, nav } from "@/lib/site";
 import { Logo } from "@/components/logo";
 import { ServiceIcon } from "@/components/service-icon";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -106,30 +106,35 @@ function ServicesMenu({ active }: { active: boolean }) {
             id="services-menu"
             role="menu"
             aria-label="Services"
-            className="w-80 rounded-card border border-line bg-raised p-2 shadow-[0_24px_60px_-28px_hsl(var(--shadow-tint)/0.55)]"
+            className="w-[38rem] rounded-card border border-line bg-raised p-2 shadow-[0_24px_60px_-28px_hsl(var(--shadow-tint)/0.55)]"
           >
-          {/* One group per kind of customer, doors only. The ecommerce parts
+          {/* Two columns: outreach on the left, the support services under
+              "Other services" on the right. Doors only; the ecommerce parts
               are listed on the ecommerce page, not here. */}
-          {markets.map((market, mi) => (
-            <div key={market.id} className={mi > 0 ? "mt-1 border-t border-line pt-1" : ""}>
+          <div className="grid grid-cols-2 gap-1">
+          {menuGroups().map((group, gi) => (
+            <div key={group.label} className={gi > 0 ? "border-l border-line pl-1" : ""}>
               <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-subtle">
-                {market.label}
+                {group.label}
               </p>
-              {doorsFor(market).map((door) => (
-                <div key={door.slug}>
+              {group.items.map((item) => (
+                <div key={item.href}>
                   <Link
-                    href={door.href}
+                    href={item.href}
                     role="menuitem"
                     onClick={() => setOpen(false)}
                     className="flex items-center gap-3 rounded-input px-3 py-2 text-sm font-medium text-text transition-colors hover:bg-sunken"
                   >
-                    <ServiceIcon name={door.icon} className="size-5 shrink-0 text-accent" />
-                    <span>{door.navLabel}</span>
+                    {item.icon ? (
+                      <ServiceIcon name={item.icon} className="size-5 shrink-0 text-accent" />
+                    ) : null}
+                    <span>{item.label}</span>
                   </Link>
                 </div>
               ))}
             </div>
           ))}
+          </div>
           <div className="mt-1 border-t border-line pt-1">
             <Link
               href={SERVICES_HREF}
@@ -245,22 +250,25 @@ export function SiteHeader() {
                 </Link>
                 {item.href === SERVICES_HREF ? (
                   <div className="mb-1 ml-3 grid gap-0.5 border-l border-line pl-3">
-                    {markets.flatMap((market) =>
-                      doorsFor(market).map((door) => (
-                        <div key={door.slug}>
+                    {menuGroups().map((group) => (
+                      <div key={group.label}>
+                        <p className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-subtle">
+                          {group.label}
+                        </p>
+                        {group.items.map((item) => (
                           <Link
-                            href={door.href}
+                            key={item.href}
+                            href={item.href}
                             className="flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm font-medium text-text hover:bg-sunken"
                           >
-                            <ServiceIcon
-                              name={door.icon}
-                              className="size-4 shrink-0 text-accent"
-                            />
-                            {door.navLabel}
+                            {item.icon ? (
+                              <ServiceIcon name={item.icon} className="size-4 shrink-0 text-accent" />
+                            ) : null}
+                            {item.label}
                           </Link>
-                        </div>
-                      )),
-                    )}
+                        ))}
+                      </div>
+                    ))}
                   </div>
                 ) : null}
               </div>

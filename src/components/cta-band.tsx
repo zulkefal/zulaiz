@@ -1,12 +1,15 @@
 import { CTA } from "@/lib/site";
 import { ButtonLink, Container, Heading } from "@/components/ui";
 
+/* The support pages pass their own button, so they keep the free trial. */
 export function CtaBand({
-  title = "Tell us what your inbox looks like.",
-  body = "Thirty minutes and your recent tickets. You get an hours estimate priced from real volume, not a guess, and you keep it whether or not you hire us.",
+  title = "Tell us who you want to reach.",
+  body = "We research 5 decision-makers that match your target and send them to you, free. If it fits, we send a quote.",
+  cta = CTA,
 }: {
   title?: string;
   body?: string;
+  cta?: { primary: string; primaryHref: string };
 }) {
   return (
     <section className="accent-wash border-b border-line bg-sunken py-20 sm:py-24">
@@ -18,8 +21,8 @@ export function CtaBand({
               {body}
             </p>
           </div>
-          <ButtonLink href={CTA.primaryHref} className="shrink-0">
-            {CTA.primary}
+          <ButtonLink href={cta.primaryHref} className="shrink-0">
+            {cta.primary}
           </ButtonLink>
         </div>
       </Container>

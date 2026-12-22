@@ -8,24 +8,29 @@ If an image ever needs regenerating, the house style is at the bottom.
 
 ## Already done
 
-Thirteen images, all in `public/images/`, converted to JPEG and sized for the
-web. The two newest arrived as 1.8 MB PNGs and were converted with sips at
-quality 84, which brought them under 300 KB each. Masters and pre-crop originals are in `source-images/`, gitignored.
+Every photo on the site is WebP, converted with `cwebp` (quality 80 for the
+new outreach images, 82 for the rest), which cut each file by 70 to 97
+percent. The one exception is `og.jpg`: it is only used for link previews,
+and LinkedIn, where the outreach runs, does not reliably show WebP previews.
+Masters and pre-crop originals are in `source-images/`, gitignored.
 
 | File | Where it appears | Dimensions |
 | --- | --- | --- |
-| `hero-support-specialist.jpg` | Home hero | 1122 x 1402 |
-| `wismo-tile.jpg` | Home services bento, lead tile | 1448 x 1086 |
-| `banner-wismo.jpg` | `/services/wismo` | 1915 x 821 |
-| `banner-email-support.jpg` | `/services/email-support` | 1914 x 822 |
-| `banner-live-chat.jpg` | `/services/live-chat` | 1915 x 821 |
-| `about-team.jpg` | About page | 1448 x 1086 |
-| `banner-student-support.jpg` | `/services/student-support` | 1463 x 627 |
-| `banner-virtual-assistance.jpg` | `/services/virtual-assistance` | 1915 x 821 |
-| `banner-ecommerce-support.jpg` | `/services/ecommerce-support` | 1915 x 821 |
-| `banner-guest-communication.jpg` | `/services/guest-communication` | 1915 x 821 |
-| `banner-notary-support.jpg` | `/services/notary-support` | 1915 x 821 |
-| `banner-real-estate-support.jpg` | `/services/real-estate-support` | 1914 x 822 |
+| `hero-outreach.webp` | Home hero | 1122 x 1402 |
+| `banner-linkedin-outreach.webp` | `/services/linkedin-outreach` | 1914 x 822 |
+| `banner-appointment-setting.webp` | `/services/appointment-setting` | 1915 x 821 |
+| `banner-prospect-lists.webp` | `/services/prospect-lists` | 1857 x 847 |
+| `wismo-tile.webp` | Ecommerce lead tile (not on the home page now) | 1448 x 1086 |
+| `banner-wismo.webp` | `/services/wismo` | 1915 x 821 |
+| `banner-email-support.webp` | `/services/email-support` | 1914 x 822 |
+| `banner-live-chat.webp` | `/services/live-chat` | 1915 x 821 |
+| `about-team.webp` | About page | 1448 x 1086 |
+| `banner-student-support.webp` | `/services/student-support` | 1463 x 627 |
+| `banner-virtual-assistance.webp` | `/services/virtual-assistance` | 1915 x 821 |
+| `banner-ecommerce-support.webp` | `/services/ecommerce-support` | 1915 x 821 |
+| `banner-guest-communication.webp` | `/services/guest-communication` | 1915 x 821 |
+| `banner-notary-support.webp` | `/services/notary-support` | 1915 x 821 |
+| `banner-real-estate-support.webp` | `/services/real-estate-support` | 1914 x 822 |
 | `og.jpg` | Open Graph and Twitter cards | 1730 x 909 |
 
 Three constraints worth keeping if any of these are ever replaced:

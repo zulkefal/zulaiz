@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { InstagramLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react/dist/ssr";
-import { CTA, doorsFor, markets, nav, partsOf, site } from "@/lib/site";
+import { CTA, menuGroups, nav, site } from "@/lib/site";
 import { Container } from "@/components/ui";
 import { Logo } from "@/components/logo";
 
@@ -8,12 +8,12 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line bg-sunken">
       <Container className="py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-8">
           <div>
             <Logo />
             <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-muted">
-              Customer support for ecommerce brands, rental hosts and course
-              creators, run by a team that learns your business.
+              B2B LinkedIn outreach, appointment setting and prospect lists,
+              sent by hand. Customer support as a second service.
             </p>
             <div className="mt-5 flex items-center gap-3">
               {/*
@@ -47,26 +47,25 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <nav aria-label="Services">
-            <h2 className="text-sm font-semibold text-text">Services</h2>
-            {/* Every door, with the ecommerce parts tucked under theirs. */}
-            <ul className="mt-4 grid gap-2.5">
-              {markets
-                .flatMap((market) => doorsFor(market))
-                .filter((door) => door.placement?.footer !== false)
-                .map((door) => {
-                const parts = partsOf(door);
-                return (
-                  <li key={door.slug}>
+          {/* Outreach, then the support services under "Other services",
+              with the ecommerce parts tucked under their door. */}
+          {menuGroups().map((group, gi) => (
+            <nav key={group.label} aria-label={group.label}>
+              <h2 className="text-sm font-semibold text-text">
+                {gi === 0 ? "Services" : group.label}
+              </h2>
+              <ul className="mt-4 grid gap-2.5">
+                {group.items.filter((item) => item.footer !== false).map((item) => (
+                  <li key={item.href}>
                     <Link
-                      href={door.href}
+                      href={item.href}
                       className="text-sm text-muted transition-colors hover:text-accent"
                     >
-                      {door.navLabel}
+                      {item.label}
                     </Link>
-                    {parts.length ? (
+                    {item.parts?.length ? (
                       <ul className="mt-2 grid gap-1.5 border-l border-line pl-3">
-                        {parts.map((part) => (
+                        {item.parts.map((part) => (
                           <li key={part.slug}>
                             <Link
                               href={part.href}
@@ -79,10 +78,10 @@ export function SiteFooter() {
                       </ul>
                     ) : null}
                   </li>
-                );
-              })}
-            </ul>
-          </nav>
+                ))}
+              </ul>
+            </nav>
+          ))}
 
           <nav aria-label="Company">
             <h2 className="text-sm font-semibold text-text">Company</h2>

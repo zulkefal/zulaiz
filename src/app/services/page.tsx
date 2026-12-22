@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { graph, webPageNode, absoluteUrl, ids } from "@/lib/schema";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { doorsFor, featuredServices, markets, partsOf, tools } from "@/lib/site";
+import { doorsFor, featuredServices, markets, otherMarkets, partsOf, tools } from "@/lib/site";
 import { ToolsSection } from "@/components/tools-section";
 import { PageHeader } from "@/components/page-header";
 import { CtaBand } from "@/components/cta-band";
 import { ServiceIcon } from "@/components/service-icon";
 import { Reveal } from "@/components/reveal";
-import { Container, Heading } from "@/components/ui";
+import { Container, Heading, TextLink } from "@/components/ui";
 
-const title = "Outsourced Customer Support Services";
+const title = "B2B Outreach and Customer Support Services";
 const description =
-  "Customer support for ecommerce brands, rental hosts and course creators, plus Virtual Assistance for admin. Named human agents in your tools, $7 an hour.";
+  "LinkedIn outreach, B2B appointment setting and prospect lists, done by hand. Customer support and virtual assistance are listed under other services.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/services" });
 
@@ -56,18 +57,42 @@ export default function ServicesPage() {
         ]}
       />
       <PageHeader
-        title="Support shaped to who your customers are."
-        lead="One team for ecommerce brands, one for rental hosts, one for course creators, and Virtual Assistance for anyone drowning in admin. Each covers every channel that customer uses, in one package."
+        title="LinkedIn outreach, appointment setting and prospect lists."
+        lead="Researched and sent by hand. You approve every message before it goes out. Customer support and virtual assistance are listed below, under other services."
       />
 
       {markets.map((market, mi) => {
         const doors = doorsFor(market);
+        /* The first support market opens with the "Other services" heading
+           and the one place on this page that mentions the support rate. */
+        const firstOther = market.id === otherMarkets[0].id;
         return (
+          <Fragment key={market.id}>
+          {firstOther ? (
+            <section
+              id="other-services"
+              className="scroll-mt-24 border-b border-line bg-sunken py-16 sm:py-20"
+            >
+              <Container>
+                <Heading className="max-w-[20ch]">Other services</Heading>
+                <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-muted">
+                  Customer support for ecommerce brands, rental hosts and
+                  course creators, plus virtual assistance. From $7 an hour,
+                  with five free days to try it.
+                </p>
+                <TextLink href="/pricing" className="mt-6">
+                  See support pricing
+                </TextLink>
+              </Container>
+            </section>
+          ) : null}
           <section
             key={market.id}
             id={market.id}
             className={`scroll-mt-24 border-b border-line py-16 sm:py-20 ${
-              mi % 2 === 1 ? "bg-sunken" : ""
+              /* Outreach is plain; the "Other services" band is sunken, so
+                 the support markets start plain and alternate from there. */
+              mi > 0 && mi % 2 === 0 ? "bg-sunken" : ""
             }`}
           >
             <Container>
@@ -168,6 +193,7 @@ export default function ServicesPage() {
               })}
             </Container>
           </section>
+          </Fragment>
         );
       })}
 

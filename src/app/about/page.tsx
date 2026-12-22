@@ -57,7 +57,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-line lg:col-span-5">
               <Image
-                src="/images/about-team.jpg"
+                src="/images/about-team.webp"
                 alt="Four colleagues around a table, one showing something on a laptop"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"

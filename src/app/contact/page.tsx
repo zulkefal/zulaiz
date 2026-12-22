@@ -8,9 +8,9 @@ import { callExpectations, site } from "@/lib/site";
 import { DemoForm } from "@/components/demo-form";
 import { Container, Heading } from "@/components/ui";
 
-const title = "Contact Us: Start a Free Support Trial";
+const title = "Contact Us: Get 5 Free B2B Leads";
 const description =
-  "Start five free days of customer support on any service, or book a thirty-minute consultation. We reply within a few hours with hours, coverage and cost.";
+  "Tell us who you want to reach and we send 5 free leads with name, job title, company, website, location and verified email. Then a quote if it fits.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/contact" });
 
@@ -34,11 +34,11 @@ export default function ContactPage() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Heading as="h1" size="lg" className="max-w-[18ch]">
-              Start your free trial
+              Get 5 free leads
             </Heading>
             <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted">
-              Tell us what your inbox looks like today. We reply within a few
-              hours with times that work.
+              Tell us who you want to reach. We research 5 matching
+              decision-makers by hand and send them to you, free.
             </p>
             <div className="mt-10 rounded-card border border-line bg-raised p-6 sm:p-8">
               <DemoForm />
@@ -47,7 +47,7 @@ export default function ContactPage() {
 
           <aside className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <h2 className="text-lg font-semibold">What you get on the call</h2>
+              <h2 className="text-lg font-semibold">What happens next</h2>
               <ul className="mt-5 grid gap-4">
                 {callExpectations.map((item) => (
                   <li

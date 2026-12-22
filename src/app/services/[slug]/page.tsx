@@ -16,7 +16,7 @@ import { CtaBand } from "@/components/cta-band";
 import { ToolsSection } from "@/components/tools-section";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, Heading } from "@/components/ui";
-import { CTA } from "@/lib/site";
+import { CTA, SUPPORT_CTA, quoteNote } from "@/lib/site";
 
 export function generateStaticParams() {
   return featuredServices.map((service) => ({ slug: service.slug }));
@@ -46,6 +46,9 @@ export default async function ServicePage({
     : undefined;
   const parts = partsOf(service);
   const path = `/services/${service.slug}`;
+  /* Support pages keep their free trial button; outreach uses the leads offer. */
+  const outreach = service.market === "outreach";
+  const cta = outreach ? CTA : SUPPORT_CTA;
 
   return (
     <>
@@ -185,7 +188,9 @@ export default async function ServicePage({
         }`}
       >
         <Container>
-          <Heading className="max-w-[18ch]">How the work actually runs.</Heading>
+          <Heading className="max-w-[18ch]">
+            {outreach ? "How it works." : "How the work actually runs."}
+          </Heading>
           <ol className="mt-10">
             {service.approach.map((phase, i) => (
               <Reveal
@@ -310,11 +315,11 @@ export default async function ServicePage({
                     </div>
                     <p className="mt-6 text-sm leading-relaxed text-subtle">{tier.suits}</p>
                     <ButtonLink
-                      href={CTA.primaryHref}
+                      href={cta.primaryHref}
                       variant={tier.featured ? "primary" : "secondary"}
                       className="mt-8 w-full"
                     >
-                      {CTA.primary}
+                      {cta.primary}
                     </ButtonLink>
                   </div>
                 </Reveal>
@@ -324,6 +329,28 @@ export default async function ServicePage({
             <p className="mt-8 max-w-[74ch] text-sm leading-relaxed text-subtle">
               {service.pricing.note}
             </p>
+          </Container>
+        </section>
+      ) : null}
+
+      {/*
+        Outreach has no published price. The quote line takes the place of
+        the pricing cards, on the same plain background.
+      */}
+      {service.quoteOnly ? (
+        <section className="border-b border-line py-20 sm:py-24">
+          <Container>
+            <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <Heading className="max-w-[20ch]">Pricing</Heading>
+                <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-muted">
+                  {quoteNote}
+                </p>
+              </div>
+              <ButtonLink href={CTA.primaryHref} className="shrink-0">
+                {CTA.primary}
+              </ButtonLink>
+            </div>
           </Container>
         </section>
       ) : null}
@@ -373,7 +400,16 @@ export default async function ServicePage({
         </section>
       ) : null}
 
-      <CtaBand title={service.cta?.title} body={service.cta?.body} />
+      <CtaBand
+        title={service.cta?.title ?? (outreach ? undefined : "Tell us what your inbox looks like.")}
+        body={
+          service.cta?.body ??
+          (outreach
+            ? undefined
+            : "Thirty minutes and your recent tickets. You get an hours estimate priced from real volume, not a guess, and you keep it whether or not you hire us.")
+        }
+        cta={cta}
+      />
     </>
   );
 }

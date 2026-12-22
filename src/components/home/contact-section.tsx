@@ -15,12 +15,12 @@ export function ContactSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Heading className="max-w-[18ch]">
-              Tell us what your inbox looks like.
+              Tell us who you want to reach.
             </Heading>
             <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">
-              Thirty minutes and your last three months of tickets. You get an
-              hours estimate priced from real volume, not a guess, and you keep
-              it whether or not you hire us.
+              We research 5 decision-makers that match your target and send
+              them to you, free: name, job title, company, website, location
+              and verified business email.
             </p>
             <div className="mt-10 rounded-card border border-line bg-raised p-6 sm:p-8">
               <DemoForm />
@@ -29,7 +29,7 @@ export function ContactSection() {
 
           <aside className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <h3 className="text-lg font-semibold">What you get on the call</h3>
+              <h3 className="text-lg font-semibold">What happens next</h3>
               <ul className="mt-5 grid gap-4">
                 {callExpectations.map((item) => (
                   <li

@@ -6,27 +6,38 @@ export const site = {
     that length. The previous copy ran to 173 and was cut mid-clause.
   */
   description:
-    "Zulaiz runs customer support for ecommerce brands, rental hosts and course creators. Named human agents handle email, live chat, WISMO, guest messaging and student enquiries from $7 an hour.",
+    "Zulaiz runs B2B LinkedIn outreach, appointment setting and prospect lists, with every request sent by hand. Customer support is our second service.",
   url: "https://zulaiz.com",
-  email: "hello@zulaiz.com",
+  email: "zulkefal@zulaiz.com",
   social: {
     linkedin: "https://www.linkedin.com/company/zulaiz",
     instagram: "https://www.instagram.com/zulaiz.zulaiz/",
   },
 } as const;
 
-/* One CTA label per intent, used everywhere on the site. */
+/*
+  One CTA label per intent. Outreach is the main business, so its offer is
+  the site-wide button. Customer support keeps its own free trial wording,
+  used only on the support pages and the pricing page.
+*/
 export const CTA = {
+  primary: "Get 5 free leads",
+  primaryHref: "/contact",
+  secondary: "See how it works",
+  secondaryHref: "/#how",
+} as const;
+
+export const SUPPORT_CTA = {
   primary: "Start free trial",
   primaryHref: "/contact",
-  secondary: "Book a consultation",
-  secondaryHref: "/contact",
 } as const;
+
+/* Shown in place of a price on every outreach page. */
+export const quoteNote = "Tell us who you want to reach and we'll send a quote.";
 
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -40,9 +51,12 @@ export const nav = [
   and live chat appear there too, since a store needs them as much as a
   course creator does.
 */
-export type MarketId = "ecommerce" | "rentals" | "courses" | "everyone" | "notaries" | "realestate";
-export type Market = { id: MarketId; label: string };
+export type MarketId = "outreach" | "ecommerce" | "rentals" | "courses" | "everyone" | "notaries" | "realestate";
+/* `audience` is who the Service schema says it is for, where the label alone does not say it. */
+export type Market = { id: MarketId; label: string; audience?: string };
 export const markets: Market[] = [
+  /* The main business. Every other market is listed under "Other services". */
+  { id: "outreach", label: "B2B outreach", audience: "B2B companies" },
   { id: "ecommerce", label: "For ecommerce brands" },
   { id: "rentals", label: "For rental hosts" },
   { id: "courses", label: "For course creators" },
@@ -114,7 +128,12 @@ export type Service = {
     | "clipboard"
     | "storefront"
     | "signature"
-    | "key";
+    | "key"
+    | "linkedin"
+    | "calendar"
+    | "contacts"
+    | "armchair"
+    | "tag";
   image?: { src: string; alt: string };
   /* Only the ecommerce door has one: the home page bento tile uses a different crop. */
   tileImage?: { src: string; alt: string };
@@ -133,9 +152,298 @@ export type Service = {
   tools?: string[];
   toolsNote?: string;
   featured: boolean;
+  /* No price on the page or in the schema: a quote instead. Outreach only. */
+  quoteOnly?: boolean;
+};
+
+/*
+  The four steps every outreach page shows, in this order. Declared before
+  the services that use them.
+*/
+const OUTREACH_STEPS: { title: string; body: string }[] = [
+      {
+        title: "Agree on your ideal customer",
+        body: "We agree the job titles, industries, company sizes and locations you want to reach, and you see the people we find before anyone is contacted.",
+      },
+      {
+        title: "You approve the messages",
+        body: "We write the connection request, the welcome message and the follow-ups. Nothing is sent until you have approved it.",
+      },
+      {
+        title: "We send by hand every working day",
+        body: "Every request is sent by a person from your own profile, within LinkedIn's limits. No bots.",
+      },
+      {
+        title: "You get replies and a weekly report",
+        body: "Replies come to you. Each week you get a report of who was contacted, who accepted and who replied.",
+      },
+    ];
+
+/* Asked on every first call about outreach. The homepage shows these four. */
+const outreachFaqBase = [
+  {
+    q: "Do you guarantee meetings?",
+    a: "No. We guarantee the agreed number of people contacted. Who replies and who books a meeting is up to them.",
+  },
+  {
+    q: "Do you use bots?",
+    a: "No. Everything is sent by hand.",
+  },
+  {
+    q: "Do I approve the messages?",
+    a: "Yes, before anything is sent.",
+  },
+  {
+    q: "Do you do cold calling?",
+    a: "No. We only work on LinkedIn and by email.",
+  },
+];
+
+export const outreachFaqs = outreachFaqBase;
+export const howItWorks = OUTREACH_STEPS;
+
+/*
+  The one case study. Only the facts the client agreed to: the business is a
+  furniture company, and its name stays private. It appears on the homepage
+  only; every other page stays general to any B2B company. Do not add figures here
+  that did not come from the campaign itself.
+*/
+export const caseStudy = {
+  industry: "Furniture business",
+  title: "1,000+ connection requests sent by hand. 300 accepted.",
+  body: "Every request was sent by hand, and every new connection was messaged.",
+  facts: [
+    { value: "1,000+", label: "LinkedIn connection requests sent by hand" },
+    { value: "300", label: "Accepted" },
+    { value: "All 300", label: "New connections messaged" },
+  ],
+  note: "Client name kept private.",
 };
 
 export const services: Service[] = [
+  {
+    slug: "linkedin-outreach",
+    seoTitle: "LinkedIn Outreach Service for B2B Companies",
+    market: "outreach",
+    name: "LinkedIn Outreach",
+    navLabel: "LinkedIn Outreach",
+    href: "/services/linkedin-outreach",
+    summary:
+      "We find the decision-makers you want to reach, send a personal connection request to each one by hand from your profile, and message everyone who accepts. You approve every message first.",
+    metaDescription:
+      "LinkedIn outreach for B2B companies. We research your buyers, send personal connection requests by hand from your profile and message everyone who accepts.",
+    icon: "linkedin",
+    image: {
+      src: "/images/banner-linkedin-outreach.webp",
+      alt: "A man at a desk writing a message on his laptop beside a professional profile, with a notebook and coffee",
+    },
+    metrics: [
+      { value: "By hand", label: "Every request sent by a person, from your profile" },
+      { value: "Approved", label: "By you, before any message is sent" },
+      { value: "Weekly", label: "Report on requests, accepts and replies" },
+    ],
+    scope: [
+      {
+        group: "Target research",
+        items: [
+          "Decision-makers researched to match your ideal customer",
+          "You see who we found before anyone is contacted",
+        ],
+      },
+      {
+        group: "Connection requests",
+        items: [
+          "A personal connection request for each person",
+          "Sent by hand from your own LinkedIn profile",
+          "Kept within LinkedIn's limits every day",
+        ],
+      },
+      {
+        group: "Messages",
+        items: [
+          "A welcome message to everyone who accepts",
+          "Follow-ups to people who have not replied",
+          "You approve every message before it is sent",
+        ],
+      },
+      {
+        group: "Weekly report",
+        items: [
+          "Requests sent, accepted and replied to, every week",
+          "Replies passed to you so you can take the conversation on",
+        ],
+      },
+    ],
+    approach: OUTREACH_STEPS,
+    faq: [
+      ...outreachFaqBase,
+      {
+        q: "Do you need access to my LinkedIn profile?",
+        a: "Yes. Requests and messages are sent from your own profile, so the conversations stay with you. We agree with you how access is shared before we start.",
+      },
+    ],
+    cta: {
+      title: "Tell us who you want to reach.",
+      body: "We send you 5 free leads that match your target: name, job title, company, website, location and verified business email.",
+    },
+    featured: true,
+    quoteOnly: true,
+  },
+  {
+    slug: "appointment-setting",
+    seoTitle: "B2B Appointment Setting by LinkedIn and Email",
+    market: "outreach",
+    name: "B2B Appointment Setting",
+    navLabel: "Appointment Setting",
+    href: "/services/appointment-setting",
+    summary:
+      "We contact your target buyers on LinkedIn and by email, handle the replies, follow up, and book meetings straight into your calendar.",
+    metaDescription:
+      "B2B appointment setting by LinkedIn and email. We contact your target buyers, handle replies and follow-ups, and book meetings in your calendar.",
+    icon: "calendar",
+    image: {
+      src: "/images/banner-appointment-setting.webp",
+      alt: "A laptop on an oak desk showing a weekly calendar with meetings booked, beside a phone and a cup of coffee",
+    },
+    metrics: [
+      { value: "2", label: "Channels: LinkedIn and email" },
+      { value: "By hand", label: "Every request and message sent by a person" },
+      { value: "Weekly", label: "Report on contacts, replies and meetings" },
+    ],
+    scope: [
+      {
+        group: "Outreach",
+        items: [
+          "LinkedIn connection requests and messages, sent by hand",
+          "Emails to the same buyers",
+          "You approve every message before it is sent",
+        ],
+      },
+      {
+        group: "Replies and follow-ups",
+        items: [
+          "We answer replies using the answers you have approved",
+          "Follow-ups to people who have not replied",
+        ],
+      },
+      {
+        group: "Meetings",
+        items: [
+          "Meetings booked straight into your calendar",
+          "Who the person is and what they asked, sent with each booking",
+        ],
+      },
+      {
+        group: "Weekly report",
+        items: [
+          "People contacted, replies and meetings booked, every week",
+        ],
+      },
+    ],
+    approach: OUTREACH_STEPS.map((step, i) =>
+      i === 3
+        ? {
+            ...step,
+            body: "Meetings land in your calendar. Each week you get a report of who was contacted, who replied and what was booked.",
+          }
+        : step,
+    ),
+    faq: [
+      ...outreachFaqBase,
+      {
+        q: "Whose calendar are meetings booked in?",
+        a: "Yours. We book straight into your calendar, so you see every meeting as soon as it is set.",
+      },
+    ],
+    cta: {
+      title: "Tell us who you want to meet.",
+      body: "We send you 5 free leads that match your target, so you can check our research before you decide.",
+    },
+    featured: true,
+    quoteOnly: true,
+  },
+  {
+    slug: "prospect-lists",
+    seoTitle: "B2B Prospect Lists, Researched by Hand",
+    market: "outreach",
+    name: "B2B Prospect Lists",
+    navLabel: "Prospect Lists",
+    href: "/services/prospect-lists",
+    summary:
+      "Decision-makers researched by hand to match your target. Each contact comes with name, job title, company, website, location and a verified business email.",
+    metaDescription:
+      "B2B prospect lists researched by hand. Decision-makers matched to your target, with name, job title, company, website, location and verified email.",
+    icon: "contacts",
+    image: {
+      src: "/images/banner-prospect-lists.webp",
+      alt: "A man comparing a spreadsheet of contacts on a large monitor with a company website on his laptop",
+    },
+    metrics: [
+      { value: "6", label: "Details on every contact" },
+      { value: "By hand", label: "Every contact researched by a person" },
+      { value: "5 free", label: "Leads to check our research first" },
+    ],
+    scope: [
+      {
+        group: "On every contact",
+        items: [
+          "Name and job title",
+          "Company and website",
+          "Location",
+          "Verified business email",
+        ],
+      },
+      {
+        group: "How the list is built",
+        items: [
+          "Matched to the ideal customer you agree with us",
+          "Decision-makers only, researched by hand",
+        ],
+      },
+    ],
+    approach: [
+      {
+        title: "Agree on your ideal customer",
+        body: "We agree the job titles, industries, company sizes and locations you want on the list.",
+      },
+      {
+        title: "We research by hand",
+        body: "A person finds each decision-maker and checks they match what we agreed.",
+      },
+      {
+        title: "We verify every email",
+        body: "Each contact comes with a verified business email, so you are not writing to dead addresses.",
+      },
+      {
+        title: "You get the list",
+        body: "Name, job title, company, website, location and email for every contact, ready for your own outreach.",
+      },
+    ],
+    faq: [
+      {
+        q: "Do you use bots?",
+        a: "No. Every contact is researched by hand.",
+      },
+      {
+        q: "Can I see the quality first?",
+        a: "Yes. We send 5 free leads that match your target before you order a list.",
+      },
+      {
+        q: "Do you contact the people on the list?",
+        a: "Not with a list on its own. If you want us to reach them, add LinkedIn Outreach or Appointment Setting.",
+      },
+      {
+        q: "Do you do cold calling?",
+        a: "No. We only work on LinkedIn and by email.",
+      },
+    ],
+    cta: {
+      title: "See 5 leads before you order a list.",
+      body: "Tell us who you want to reach. We research 5 matching decision-makers by hand and send them to you, free.",
+    },
+    featured: true,
+    quoteOnly: true,
+  },
   {
     slug: "ecommerce-support",
     seoTitle: "Outsourced Ecommerce Customer Support",
@@ -150,11 +458,11 @@ export const services: Service[] = [
       "Ecommerce customer support: email, live chat, WISMO, returns and reviews as one team inside your Shopify and helpdesk. Named human agents from $7 an hour.",
     icon: "storefront",
     image: {
-      src: "/images/banner-ecommerce-support.jpg",
+      src: "/images/banner-ecommerce-support.webp",
       alt: "Two people in a small brand's packing room, one sealing a parcel at a table of tissue paper and boxes while the other checks an order on a laptop",
     },
     tileImage: {
-      src: "/images/wismo-tile.jpg",
+      src: "/images/wismo-tile.webp",
       alt: "A fulfilment warehouse aisle with parcels on a conveyor",
     },
     metrics: [
@@ -247,7 +555,7 @@ export const services: Service[] = [
       "WISMO support that answers in minutes and then removes the ticket. Live carrier lookups, proactive delay alerts and same day claims, from $7 an hour.",
     icon: "package",
     image: {
-      src: "/images/banner-wismo.jpg",
+      src: "/images/banner-wismo.webp",
       alt: "Cardboard parcels moving along a sorting conveyor in a fulfilment warehouse",
     },
     metrics: [
@@ -319,7 +627,7 @@ export const services: Service[] = [
       "Email support for ecommerce brands. A named pod owns your shared inbox and replies in your voice, with a 20 minute median first response.",
     icon: "envelope",
     image: {
-      src: "/images/banner-email-support.jpg",
+      src: "/images/banner-email-support.webp",
       alt: "Three support specialists at spaced desks in a sunlit open-plan office",
     },
     metrics: [
@@ -391,7 +699,7 @@ export const services: Service[] = [
       "Live chat support staffed for the hours your traffic converts. Sizing, stock and delivery answers in 22 seconds, evenings and weekends included.",
     icon: "chats",
     image: {
-      src: "/images/banner-live-chat.jpg",
+      src: "/images/banner-live-chat.webp",
       alt: "A shopper using their phone at a kitchen counter in the evening",
     },
     metrics: [
@@ -479,7 +787,7 @@ export const services: Service[] = [
       "Guest communication for short-term rental hosts. Airbnb, Booking.com, Vrbo and Expedia messages, enquiry to checkout. Named human agents from $7 an hour.",
     icon: "house",
     image: {
-      src: "/images/banner-guest-communication.jpg",
+      src: "/images/banner-guest-communication.webp",
       alt: "The entry hall of a bright rental apartment, with a welcome card, a bowl of fruit, keys and a phone on a wooden table and the front door open to morning light",
     },
     metrics: [
@@ -563,7 +871,7 @@ export const services: Service[] = [
       "Student support for coaches and course platforms: enrolment, access problems and refund requests answered inside Teachable, Kajabi, Thinkific or Skool.",
     icon: "graduation",
     image: {
-      src: "/images/banner-student-support.jpg",
+      src: "/images/banner-student-support.webp",
       alt: "A student working through an online course at a kitchen table at night",
     },
     metrics: [
@@ -651,7 +959,7 @@ export const services: Service[] = [
       "Virtual Assistance for data entry, spreadsheets, inbox and calendar, listing updates and research. Named assistants inside your own tools from $7 an hour.",
     icon: "clipboard",
     image: {
-      src: "/images/banner-virtual-assistance.jpg",
+      src: "/images/banner-virtual-assistance.webp",
       alt: "A virtual assistant at a desk working through a spreadsheet on a laptop, with a calendar on a second screen",
     },
     metrics: [
@@ -758,7 +1066,7 @@ export const services: Service[] = [
       "Virtual assistant for notary signing agents: Notary Cafe, SnapDocs and Pavaso profiles, completion reports and invoicing handled. From $6 an hour.",
     icon: "signature",
     image: {
-      src: "/images/banner-notary-support.jpg",
+      src: "/images/banner-notary-support.webp",
       alt: "A mobile notary's car parked outside a house at golden hour, a leather folio of signed documents, a stamp, a pen and a phone on the passenger seat",
     },
     metrics: [
@@ -873,7 +1181,7 @@ export const services: Service[] = [
       "Virtual assistant for real estate agents: MLS listings kept current, CRM follow-ups, showings scheduled and transaction paperwork chased. From $7 an hour.",
     icon: "key",
     image: {
-      src: "/images/banner-real-estate-support.jpg",
+      src: "/images/banner-real-estate-support.webp",
       alt: "A real estate agent's open car boot at the kerb outside a listed house at golden hour, with a folded for-sale sign, flyers, a lockbox and a tablet inside",
     },
     metrics: [
@@ -965,6 +1273,10 @@ export function getService(slug: string) {
   return services.find((s) => s.slug === slug && s.featured);
 }
 
+export const outreachMarket = markets.find((m) => m.id === "outreach")!;
+/* Customer support and virtual assistance: everything that is not outreach. */
+export const otherMarkets = markets.filter((m) => m.id !== "outreach");
+
 /* The top-level services of a group, in data order: every service in that
    market that is not a part of something else. */
 export function doorsFor(market: Market): Service[] {
@@ -974,6 +1286,48 @@ export function doorsFor(market: Market): Service[] {
 /* A bundle's parts in its declared order. Empty for a service without any. */
 export function partsOf(service: Service): Service[] {
   return (service.parts ?? []).map((slug) => services.find((s) => s.slug === slug)!);
+}
+
+/*
+  The services menu, shared by the header dropdown, the mobile menu and the
+  footer. Outreach first.
+  Customer support and virtual assistance sit under "Other services", with
+  the support pricing page, the only place the hourly rate is published.
+*/
+export type MenuItem = {
+  href: string;
+  label: string;
+  icon?: Service["icon"];
+  parts?: Service[];
+  /* False keeps a niche page out of the footer, as its placement says. */
+  footer?: boolean;
+};
+export type MenuGroup = { label: string; items: MenuItem[] };
+
+export function menuGroups(): MenuGroup[] {
+  return [
+    {
+      label: "B2B outreach",
+      items: [
+        ...doorsFor(outreachMarket).map((d) => ({ href: d.href, label: d.navLabel, icon: d.icon })),
+      ],
+    },
+    {
+      label: "Other services",
+      items: [
+        ...otherMarkets.flatMap((m) =>
+          doorsFor(m).map((d) => ({
+            href: d.href,
+            label: d.navLabel,
+            icon: d.icon,
+            parts: partsOf(d),
+            footer: d.placement?.footer !== false,
+          })),
+        ),
+        { href: "/pricing", label: "Support pricing", icon: "tag" as const },
+      ],
+    },
+  ];
 }
 
 export const headlineStats = [
@@ -1151,9 +1505,9 @@ export const included = [
 
 /* Shared by the contact page and the contact section on the home page. */
 export const callExpectations = [
-  "A read on your ticket volume and the drivers behind it",
-  "The hours you actually need and what that costs, priced from your real tickets",
-  "A realistic go live date, usually two days out",
+  "We read who you want to reach and ask about anything that is unclear",
+  "You get 5 leads: name, job title, company, website, location and verified business email",
+  "If you want more, we send a quote. Asking about customer support? Pick it in the form and we reply with hours and cost",
 ];
 
 export const rateNotes = [
