@@ -6,6 +6,7 @@ import { canonicalPath } from "@/lib/seo";
 export const dynamic = "force-static";
 
 const lastModified: Record<string, string> = {
+  "/about": "2026-12-24",
   "": "2026-12-24",
   "/services/appointment-setting": "2026-12-24",
   "/services/linkedin-outreach": "2026-12-24",
@@ -16,6 +17,7 @@ const lastModified: Record<string, string> = {
   "/services/live-chat": "2026-12-24",
   "/services/guest-communication": "2026-12-24",
   "/services/virtual-assistance": "2026-12-24",
+  "/services/ecommerce-virtual-assistant": "2026-12-24",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -47,7 +47,7 @@ export function organizationGraph() {
         description: site.entity,
         email: site.email,
         foundingDate: "2019",
-        numberOfEmployees: { "@type": "QuantitativeValue", value: 60 },
+        numberOfEmployees: { "@type": "QuantitativeValue", value: 9 },
         sameAs: [site.social.linkedin, site.social.instagram],
         areaServed: { "@type": "Place", name: "Worldwide" },
         contactPoint: {

@@ -1,20 +1,46 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { graph, webPageNode } from "@/lib/schema";
 import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import Image from "next/image";
-import { differentiators, teamFacts } from "@/lib/site";
+import { teamFacts } from "@/lib/site";
 import { PageHeader } from "@/components/page-header";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { Container, Heading } from "@/components/ui";
 
-const title = "About Our Human Customer Support Team";
+const title = "About Zulaiz: B2B LinkedIn Outreach Team";
 const description =
-  "Zulaiz has answered ecommerce and rental tickets since 2019. Sixty specialists across three time zones, working as named pods inside your own helpdesk.";
+  "Zulaiz is a team of 9 in Pakistan running LinkedIn outreach, appointment setting and prospect lists for B2B companies. Customer support comes second.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/about" });
+
+/*
+  How we work, in the order a buyer asks about it. Every line here is a
+  promise the service pages already make; nothing new is claimed.
+*/
+const principles = [
+  {
+    title: "Everything by hand",
+    body: "No bots and no automation tools. A person researches every prospect and sends every connection request and message.",
+  },
+  {
+    title: "You approve first",
+    body: "We write the connection request, the welcome message and the follow-ups. Nothing is sent until you have approved it.",
+  },
+  {
+    title: "Inside your own accounts",
+    body: "Outreach goes out from your LinkedIn profile, and support runs inside your helpdesk. Conversations and records stay with you.",
+  },
+  {
+    title: "Honest about results",
+    body: "We guarantee the agreed number of people contacted, not meetings. Each week you see who was contacted, who accepted and who replied.",
+  },
+];
+
+const link = "font-semibold text-accent underline-offset-4 hover:underline";
 
 export default function AboutPage() {
   return (
@@ -31,8 +57,8 @@ export default function AboutPage() {
         ]}
       />
       <PageHeader
-        title="The support team we wanted to hire."
-        lead="Two of us ran support at DTC brands and kept hiring agencies that treated replies as piecework. So we built the alternative."
+        title="A small team that sends every request by hand."
+        lead="Zulaiz runs LinkedIn outreach, B2B appointment setting and prospect lists for B2B companies. We started in customer support in 2019, added outreach in 2025, and now lead with it."
         aside={
           <dl className="grid gap-6 sm:grid-cols-3 lg:gap-5">
             {teamFacts.map((fact) => (
@@ -65,25 +91,39 @@ export default function AboutPage() {
               />
             </div>
             <div className="lg:col-span-7">
-              <Heading className="max-w-[20ch]">
-                Support is an operations problem wearing a customer service hat.
-              </Heading>
+              <Heading className="max-w-[20ch]">Outreach first, support second.</Heading>
               <div className="mt-6 grid max-w-[62ch] gap-4 text-base leading-relaxed text-muted">
                 <p>
-                  Most support agencies are paid to answer tickets, so they
-                  optimise for reply speed and nothing else. The queue never
-                  shrinks, because nobody upstream ever hears why it exists.
+                  Two of us ran support at DTC brands and kept hiring agencies
+                  that treated replies as piecework. So in 2019 we built the
+                  alternative: a support team that works inside the
+                  client&apos;s own tools.
                 </p>
                 <p>
-                  We do the same job from the other end. Human agents answer fast, and
-                  the team lead brings the recurring drivers back to your ops,
-                  product and merchandising people every month with a
-                  recommendation attached.
+                  In 2025 we started doing LinkedIn outreach for B2B companies,
+                  and today it is our main work. Our{" "}
+                  <Link href="/services/linkedin-outreach/" className={link}>
+                    LinkedIn outreach services
+                  </Link>{" "}
+                  research decision-makers by hand and send every request from
+                  your own profile. Our{" "}
+                  <Link href="/services/appointment-setting/" className={link}>
+                    B2B appointment setting services
+                  </Link>{" "}
+                  book the meetings, and our{" "}
+                  <Link href="/services/prospect-lists/" className={link}>
+                    prospect lists
+                  </Link>{" "}
+                  give your own team people to contact.
                 </p>
                 <p>
-                  It is slower to set up and cheaper to keep. Brands that stay
-                  with us past a year usually have a smaller inbox than the day
-                  they started.
+                  Customer support and virtual assistance are still part of
+                  what we do, listed under{" "}
+                  <Link href="/services/#other-services" className={link}>
+                    other services
+                  </Link>
+                  . The team is nine people in Pakistan, and we work to your
+                  time zone.
                 </p>
               </div>
             </div>
@@ -93,9 +133,9 @@ export default function AboutPage() {
 
       <section className="border-b border-line bg-sunken py-20 sm:py-24">
         <Container>
-          <Heading className="max-w-[16ch]">How we are different in practice.</Heading>
+          <Heading className="max-w-[16ch]">How we work.</Heading>
           <div className="mt-12 grid gap-x-14 gap-y-10 sm:grid-cols-2">
-            {differentiators.map((item, i) => (
+            {principles.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.05}>
                 <div className="grid grid-cols-[2.25rem_1fr] gap-4">
                   <span
@@ -119,7 +159,7 @@ export default function AboutPage() {
 
       <CtaBand
         title="Come and check the claims."
-        body="Ask us for a reference call with a brand your size. We will set it up, and we will not sit in on it."
+        body="Ask us for a reference call with one of our clients. We will set it up, and we will not sit in on it."
       />
     </>
   );

@@ -780,9 +780,9 @@ export const services: Service[] = [
       },
       {
         title: "Need help behind the scenes too?",
-        body: "Product uploads, catalogue edits and price and stock changes, from the same hours as support.",
-        href: "/services/virtual-assistance",
-        label: "Virtual assistant services",
+        body: "Product uploads, catalog edits and price and stock changes, from the same hours as support.",
+        href: "/services/ecommerce-virtual-assistant",
+        label: "Ecommerce virtual assistant",
       },
     ],
     cta: {
@@ -1080,7 +1080,7 @@ export const services: Service[] = [
     faq: [
       {
         q: "Can you cover nights and weekends?",
-        a: "Yes. The team spans US, UK and APAC time zones, so extended and around the clock coverage is a staffing decision rather than an engineering project.",
+        a: "Yes. The team is based in Pakistan and works to your time zone, so evenings, weekends and night cover are a staffing decision rather than an engineering project.",
       },
       {
         q: "Will your human agents actually know our products?",
@@ -1353,6 +1353,131 @@ export const services: Service[] = [
     featured: false,
   },
   {
+    /*
+      The store back office: products, prices, stock, orders and reports.
+      Ecommerce support is the customer-facing side; Virtual Assistance is
+      general admin for any business. This page sits between the two.
+    */
+    slug: "ecommerce-virtual-assistant",
+    seoTitle: "Ecommerce Virtual Assistant Services",
+    h1: "Ecommerce virtual assistant for your store's back office",
+    intro:
+      "Hire an ecommerce virtual assistant from Zulaiz for the store work that never reaches the top of your list. A named assistant handles product uploads, catalog edits, price and stock changes, order edits and supplier research inside your Shopify, WooCommerce, BigCommerce or Etsy admin, with a written handover every day. Rates start at $7 an hour.",
+    includedTitle: "What our ecommerce virtual assistant does.",
+    howTitle: "How it works.",
+    showPricing: true,
+    market: "ecommerce",
+    placement: { home: false },
+    name: "Ecommerce virtual assistant",
+    navLabel: "Ecommerce virtual assistant",
+    href: "/services/ecommerce-virtual-assistant",
+    summary:
+      "Product uploads, catalog edits, price and stock changes, order edits and store reports, done by a named assistant inside your store admin.",
+    metaDescription:
+      "Ecommerce virtual assistant services for Shopify, WooCommerce and Etsy stores. Product uploads, price and stock changes and order edits, from $7 an hour.",
+    icon: "storefront",
+    image: {
+      src: "/images/banner-ecommerce-support.webp",
+      alt: "Two people in a small brand's packing room, one sealing a parcel while the other updates the store on a laptop",
+    },
+    metrics: [
+      { value: "Daily", label: "Written handover of what got done and what is waiting" },
+      { value: "2 days", label: "From first call to the first task list" },
+      { value: "$7/hr", label: "Starting rate, on the same packages as every other service" },
+    ],
+    scope: [
+      {
+        group: "Products and catalogue",
+        items: [
+          "Product uploads and catalog edits in Shopify, WooCommerce, BigCommerce or Etsy",
+          "Price and stock changes made on the day you need them",
+          "Product data cleaned up, deduplicated and checked against the source",
+        ],
+      },
+      {
+        group: "Orders",
+        items: [
+          "Order edits, cancellations and discount codes applied inside your store",
+          "Records moved between your store, your spreadsheets and your CRM",
+        ],
+      },
+      {
+        group: "Reports and research",
+        items: [
+          "Weekly sales and stock reports refreshed on the day you expect them",
+          "Supplier, competitor and pricing research written up with sources",
+        ],
+      },
+      {
+        group: "Books",
+        items: [
+          "Invoices logged and expenses coded in QuickBooks or Xero, ready for your accountant",
+        ],
+      },
+    ],
+    approach: [
+      {
+        title: "Start with the list",
+        body: "The first call is spent writing down the recurring store work: what, how often, where it lives and what done looks like. Each task gets a short procedure before anyone touches it.",
+      },
+      {
+        title: "Work in your store",
+        body: "Named logins with the least access needed, inside your own store admin, spreadsheets and accounting tools. Nothing is copied into a tool of ours.",
+      },
+      {
+        title: "Report every day",
+        body: "A short written handover at the end of each day: what got done, what is blocked, what needs a decision from you.",
+      },
+    ],
+    faq: [
+      {
+        q: "How is this different from your ecommerce customer support?",
+        a: "Support faces your customers: email, chat, order tracking and returns. An ecommerce virtual assistant works behind the scenes on your store: products, prices, stock, orders and reports. Both come out of the same hours, so you can split a week between them.",
+      },
+      {
+        q: "Which platforms do you work in?",
+        a: "Shopify, WooCommerce, BigCommerce and Etsy, plus Google Sheets, Excel, Airtable, QuickBooks and Xero. We work inside your accounts as named users.",
+      },
+      {
+        q: "How do you handle access and sensitive data?",
+        a: "Named logins per assistant, never shared credentials, and only the access the task needs. Two-factor stays on your devices. Every assistant is under a signed confidentiality agreement, and access is removed the day an engagement ends.",
+      },
+      {
+        q: "How soon can an assistant start?",
+        a: "About two days from the first call to the first task list.",
+      },
+      supportCostFaq,
+      supportTrialFaq,
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "A virtual assistant for ecommerce suits stores whose back office keeps falling behind.",
+      best: [
+        "Shopify, WooCommerce, BigCommerce and Etsy stores",
+        "Founders who still upload products and change prices themselves",
+        "Stores adding products or running sales faster than the catalogue keeps up",
+      ],
+    },
+    related: [
+      {
+        title: "Need general admin instead?",
+        body: "Data entry, spreadsheets, inbox and calendar, and research for any kind of business.",
+        href: "/services/virtual-assistance",
+        label: "Virtual assistant services",
+      },
+      {
+        title: "Customers need answers too?",
+        body: "Email, live chat, WISMO, returns and reviews by one team inside your Shopify and helpdesk.",
+        href: "/services/ecommerce-support",
+        label: "Ecommerce customer service outsourcing",
+      },
+    ],
+    tools: ["Shopify", "WooCommerce", "BigCommerce", "Etsy", "Google Sheets", "Excel", "Airtable", "QuickBooks", "Xero"],
+    toolsNote:
+      "Your Shopify, WooCommerce, BigCommerce or Etsy admin, your Sheets, Excel or Airtable, your QuickBooks or Xero. We work inside them as named users, so the record of the work stays yours.",
+    featured: true,
+  },
+  {
     slug: "virtual-assistance",
     seoTitle: "Virtual Assistant Services from $7 an Hour",
     h1: "Virtual assistant services for the admin you keep putting off",
@@ -1398,7 +1523,7 @@ export const services: Service[] = [
       {
         group: "Store and listing admin",
         items: [
-          "Product uploads, catalogue edits, price and stock changes in Shopify or WooCommerce",
+          "Product uploads, catalog edits, price and stock changes in Shopify or WooCommerce",
           "Rental listing updates, calendar sync checks and photo swaps across channels",
           "Course platform housekeeping: enrolments, coupons, drip schedules",
         ],
@@ -1447,9 +1572,9 @@ export const services: Service[] = [
     ],
     fit: {
       title: "Who it is for.",
-      lead: "A virtual assistant for ecommerce and small businesses suits anyone with recurring admin and no time for it.",
+      lead: "Virtual assistant services suit anyone with recurring admin and no time for it.",
       best: [
-        "Ecommerce brands that need product uploads, price and stock changes done",
+        "Small businesses whose data entry and spreadsheets keep slipping",
         "Rental hosts and course creators with listing and platform housekeeping",
         "Founders whose inbox, calendar and spreadsheets keep slipping",
       ],
@@ -1473,6 +1598,12 @@ export const services: Service[] = [
       },
       {
         title: "Run an online store?",
+        body: "Product uploads, price and stock changes, order edits and store reports, done inside your store admin.",
+        href: "/services/ecommerce-virtual-assistant",
+        label: "Ecommerce virtual assistant",
+      },
+      {
+        title: "Customers need answers too?",
         body: "Email, chat, WISMO, returns and reviews as one team, from the same hours as admin.",
         href: "/services/ecommerce-support",
         label: "Ecommerce customer service outsourcing",
@@ -2143,17 +2274,18 @@ export function toolsNamed(names: string[]): Tool[] {
   return names.flatMap((n) => tools.filter((t) => t.name === n));
 }
 
+/* The About page figures. Confirmed by the owner, December 2026. */
 export const teamFacts = [
   {
     value: "2019",
-    label: "Year Zulaiz took its first ticket",
+    label: "Year Zulaiz started, in customer support",
   },
   {
-    value: "60+",
-    label: "Specialists across three time zones",
+    value: "2025",
+    label: "Year we started LinkedIn outreach",
   },
   {
-    value: "38",
-    label: "Ecommerce brands currently supported",
+    value: "9",
+    label: "People on the team, based in Pakistan",
   },
 ];
