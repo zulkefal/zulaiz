@@ -11,9 +11,9 @@ import { ContactSection } from "@/components/home/contact-section";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { Container, Heading } from "@/components/ui";
 
-const homeTitle = "Zulaiz | LinkedIn Outreach for B2B Companies";
+const homeTitle = "LinkedIn Lead Generation Agency for B2B | Zulaiz";
 const homeDescription =
-  "LinkedIn outreach that starts conversations with your buyers. We find decision-makers, send every request by hand and message everyone who accepts.";
+  "LinkedIn lead generation agency for B2B companies. Manual outreach, appointment setting and prospect lists, sent by hand. No bots. Start with 5 free leads.";
 
 export const metadata: Metadata = pageMetadata({
   title: homeTitle,
@@ -46,7 +46,7 @@ export default function HomePage() {
       <Hero />
       <CaseStudy />
       <OutreachServices />
-      <HowItWorks />
+      <HowItWorks title="How our LinkedIn lead generation agency works." />
 
       <section className="border-b border-line py-24 sm:py-32">
         <Container>

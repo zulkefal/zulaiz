@@ -18,13 +18,32 @@ export const dynamic = "force-static";
   Privacy and Terms are not blocked here on purpose: they carry a noindex
   meta tag, and Google can only see that tag if it is allowed to crawl them.
 */
+/*
+  AI crawlers are named so the allow is explicit, with the same rules as
+  everyone else. A crawler that matches a named group ignores the "*" group,
+  so the .txt block is repeated for them.
+
+  /llms.txt is allowed by name: it is the one .txt file meant to be read,
+  and the longer matching rule wins over /*.txt$.
+*/
+const aiCrawlers = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "anthropic-ai",
+  "PerplexityBot",
+  "Google-Extended",
+];
+
+const rules = { allow: ["/", "/llms.txt"], disallow: ["/*.txt$"] };
+
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/*.txt$"],
-    },
+    rules: [
+      { userAgent: "*", ...rules },
+      { userAgent: aiCrawlers, ...rules },
+    ],
     sitemap: `${site.url}/sitemap.xml`,
   };
 }

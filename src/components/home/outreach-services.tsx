@@ -17,6 +17,18 @@ export function OutreachServices() {
     <section id="services" className="border-b border-line py-24 sm:py-32">
       <Container>
         <Heading className="max-w-[22ch]">Three ways we find you buyers.</Heading>
+        <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">
+          Our{" "}
+          <Link href="/services/linkedin-outreach/" className="font-semibold text-accent underline-offset-4 hover:underline">
+            LinkedIn outreach services
+          </Link>{" "}
+          start the conversations. Our{" "}
+          <Link href="/services/appointment-setting/" className="font-semibold text-accent underline-offset-4 hover:underline">
+            B2B appointment setting services
+          </Link>{" "}
+          turn replies into meetings in your calendar. Prospect lists give your
+          own team people to contact.
+        </p>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {services.map((service, i) => (

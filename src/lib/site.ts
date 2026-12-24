@@ -7,10 +7,17 @@ export const site = {
   */
   description:
     "Zulaiz runs B2B LinkedIn outreach, appointment setting and prospect lists, with every request sent by hand. Customer support is our second service.",
+  /*
+    The one paragraph that says what Zulaiz is, written so a search engine or
+    an AI assistant can quote it whole. Shown under the homepage H1 and used
+    as the Organization description in the schema. Keep it 40 to 60 words.
+  */
+  entity:
+    "Zulaiz is a LinkedIn lead generation agency that helps B2B companies reach decision-makers through manual LinkedIn outreach, B2B appointment setting and hand-researched prospect lists. Everything is sent by hand, you approve every message before it goes out, and there are no bots and no cold calling.",
   url: "https://zulaiz.com",
   email: "zulkefal@zulaiz.com",
   social: {
-    linkedin: "https://www.linkedin.com/company/zulaiz",
+    linkedin: "https://www.linkedin.com/company/zulaiz/",
     instagram: "https://www.instagram.com/zulaiz.zulaiz/",
   },
 } as const;
@@ -112,10 +119,29 @@ export type Service = {
   metaDescription?: string;
   /*
     The <title> and the Service entity name. The visible heading stays
-    short; the title carries the phrase people search for, kept under 51
-    characters so that with " | Zulaiz" it stays inside Google's ~60.
+    short; the title carries the phrase people search for, kept to about 51
+    characters so that with " | Zulaiz" it stays near Google's ~60.
   */
   seoTitle?: string;
+  /* The visible H1 when it should differ from `name`. */
+  h1?: string;
+  /*
+    The opening paragraph under the H1, when it should differ from the
+    summary used on cards. 40 to 60 words, written to be quoted as-is.
+  */
+  intro?: string;
+  /* Heading over the steps, when the default "How it works." is not enough. */
+  howTitle?: string;
+  /* Heading over the scope, when the default "What is included." is not enough. */
+  includedTitle?: string;
+  /* A second line under the quote note on a quoteOnly page. */
+  quoteDetail?: string;
+  /* A "Best for / Not for" block. */
+  fit?: { title: string; lead: string; best: string[]; not?: string[] };
+  /* Support pages: a short pricing block linking to /pricing. */
+  showPricing?: boolean;
+  /* A short block of plain paragraphs, such as a comparison. */
+  explainer?: { title: string; paragraphs: string[] };
   /* Phosphor icon name, resolved in components/service-icon.tsx */
   icon:
     | "envelope"
@@ -199,7 +225,19 @@ const outreachFaqBase = [
   },
 ];
 
-export const outreachFaqs = outreachFaqBase;
+/* Same answer everywhere the price comes up. No number until there is one. */
+const costAnswer =
+  "We start with 5 free leads that match your target, so you can check our research first. After that you get a written quote based on how many people we contact for you.";
+
+/* The homepage FAQ: the four above, plus price and fit. */
+export const outreachFaqs = [
+  ...outreachFaqBase,
+  { q: "How much does it cost?", a: costAnswer },
+  {
+    q: "Who is this for, and who is it not for?",
+    a: "It is for B2B companies with a clear ideal customer and a deal size worth a personal conversation. It is not for anyone who wants cold calling, mass automation or guaranteed meetings.",
+  },
+];
 export const howItWorks = OUTREACH_STEPS;
 
 /*
@@ -220,10 +258,34 @@ export const caseStudy = {
   note: "Client name kept private.",
 };
 
+/*
+  Support FAQs repeated on several pages. Every figure here is already on
+  the pricing page; change them there and here together.
+*/
+const supportCostFaq = {
+  q: "How much does it cost?",
+  a: "$7 an hour on the Standard and Full time packages, and $8 on Part time. Every channel comes out of the same hours, and the pricing page lists each package.",
+};
+const supportTrialFaq = {
+  q: "Can we try it before committing?",
+  a: "Yes. The first five days are free: two hours a day on any service, with no card and nothing to sign.",
+};
+const supportStartFaq = {
+  q: "How fast can we go live?",
+  a: "Two days is typical for email and WISMO, covering the audit, voice guide, macros, access and training. Live chat usually follows a few days later, once the agents are confident on your catalogue.",
+};
+
 export const services: Service[] = [
   {
     slug: "linkedin-outreach",
-    seoTitle: "LinkedIn Outreach Service for B2B Companies",
+    seoTitle: "LinkedIn Outreach Agency, Sent by Hand",
+    h1: "A LinkedIn outreach agency that sends every request by hand",
+    intro:
+      "Zulaiz is a LinkedIn outreach agency for B2B companies that want done-for-you LinkedIn lead generation. As a managed LinkedIn outreach service, we research decision-makers by hand, send personal connection requests from your own profile, follow up with welcome messages, and send you a weekly report of requests, accepts and replies. You approve every message first.",
+    howTitle: "How our LinkedIn outreach agency works.",
+    includedTitle: "What our LinkedIn outreach services include.",
+    quoteDetail:
+      "We start with 5 free leads that match your target, so you can check our research. After that you get a written quote based on how many people we contact for you.",
     market: "outreach",
     name: "LinkedIn Outreach",
     navLabel: "LinkedIn Outreach",
@@ -231,7 +293,7 @@ export const services: Service[] = [
     summary:
       "We find the decision-makers you want to reach, send a personal connection request to each one by hand from your profile, and message everyone who accepts. You approve every message first.",
     metaDescription:
-      "LinkedIn outreach for B2B companies. We research your buyers, send personal connection requests by hand from your profile and message everyone who accepts.",
+      "LinkedIn outreach agency for B2B companies. Requests and messages sent by hand from your profile, approved by you first. No bots, no cold calling.",
     icon: "linkedin",
     image: {
       src: "/images/banner-linkedin-outreach.webp",
@@ -275,11 +337,70 @@ export const services: Service[] = [
       },
     ],
     approach: OUTREACH_STEPS,
+    /*
+      Six questions, the most a page should carry. Bots and approval are
+      answered inside the automation-tools question.
+    */
     faq: [
-      ...outreachFaqBase,
+      outreachFaqBase[0],
+      {
+        q: "How is this different from Expandi, HeyReach or other automation tools?",
+        a: "Those are software tools that send requests and messages automatically. We do not use bots or automation tools. A person researches each prospect and sends each request and message by hand, after you approve the wording.",
+      },
       {
         q: "Do you need access to my LinkedIn profile?",
         a: "Yes. Requests and messages are sent from your own profile, so the conversations stay with you. We agree with you how access is shared before we start.",
+      },
+      {
+        q: "How many connection requests do you send per day?",
+        a: "We agree the number with you before we start, within LinkedIn's limits. Your weekly report shows how many were sent, accepted and replied to.",
+      },
+      {
+        q: "Is my LinkedIn account safe?",
+        a: "We cannot promise what LinkedIn will do with any account. What we can tell you is how we work: everything is sent by hand, within LinkedIn's limits, and only after you approve the messages.",
+      },
+      { q: "How much does LinkedIn outreach cost?", a: costAnswer },
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "Our LinkedIn prospecting service suits some companies and not others.",
+      best: [
+        "B2B companies with a clear ideal customer",
+        "Founders and sales leads with a LinkedIn profile buyers will recognize",
+        "A deal size that justifies a personal conversation",
+      ],
+      not: [
+        "Anyone who wants cold calling",
+        "Mass automation or bulk messaging",
+        "Anyone who needs guaranteed meetings",
+      ],
+    },
+    explainer: {
+      title: "Manual outreach vs automation tools.",
+      paragraphs: [
+        "Automation tools send connection requests and messages from software, usually from one template, at whatever volume they are set to.",
+        "Our LinkedIn outreach service works the other way. A person researches each decision-maker, sends each request by hand from your profile, and stays within LinkedIn's limits every day.",
+        "You approve every message before it is sent, so nothing goes out in your name that you have not seen.",
+      ],
+    },
+    related: [
+      {
+        title: "Want meetings, not only conversations?",
+        body: "We add email, handle the replies and book meetings straight into your calendar.",
+        href: "/services/appointment-setting",
+        label: "B2B appointment setting services",
+      },
+      {
+        title: "Prefer to do the outreach yourself?",
+        body: "Get decision-makers researched by hand, each with a verified business email.",
+        href: "/services/prospect-lists",
+        label: "B2B prospect lists",
+      },
+      {
+        title: "New to Zulaiz?",
+        body: "See all three outreach services, how they work and the questions we get on every first call.",
+        href: "/",
+        label: "Zulaiz homepage",
       },
     ],
     cta: {
@@ -291,7 +412,14 @@ export const services: Service[] = [
   },
   {
     slug: "appointment-setting",
-    seoTitle: "B2B Appointment Setting by LinkedIn and Email",
+    seoTitle: "B2B Appointment Setting Services & Outsourcing",
+    h1: "B2B appointment setting services, by LinkedIn and email",
+    intro:
+      "Zulaiz offers B2B appointment setting services for companies that want meetings without cold calling. With our appointment setting outsourcing, we contact your target buyers on LinkedIn and by email, with every message sent by hand. We handle the replies and follow-ups, book meetings into your calendar and send you a weekly report.",
+    howTitle: "How our outsourced appointment setting works.",
+    includedTitle: "What our appointment setting services include.",
+    quoteDetail:
+      "We start with 5 free leads that match your target, so you can check our research. After that you get a written quote based on how many people we contact for you.",
     market: "outreach",
     name: "B2B Appointment Setting",
     navLabel: "Appointment Setting",
@@ -299,7 +427,7 @@ export const services: Service[] = [
     summary:
       "We contact your target buyers on LinkedIn and by email, handle the replies, follow up, and book meetings straight into your calendar.",
     metaDescription:
-      "B2B appointment setting by LinkedIn and email. We contact your target buyers, handle replies and follow-ups, and book meetings in your calendar.",
+      "B2B appointment setting services and outsourcing by LinkedIn and email. We contact your buyers by hand, handle replies and book meetings. No cold calling.",
     icon: "calendar",
     image: {
       src: "/images/banner-appointment-setting.webp",
@@ -348,11 +476,63 @@ export const services: Service[] = [
           }
         : step,
     ),
+    /*
+      Six questions, the most a page should carry. Bots, cold calling,
+      approval and the calendar are answered inside these rather than as
+      questions of their own.
+    */
     faq: [
-      ...outreachFaqBase,
+      outreachFaqBase[0],
+      {
+        q: "How is this different from a call centre or cold calling agency?",
+        a: "We do not make phone calls. We contact your buyers on LinkedIn and by email. Every message is written for your target and approved by you, and a person sends each one by hand. No bots.",
+      },
       {
         q: "Whose calendar are meetings booked in?",
-        a: "Yours. We book straight into your calendar, so you see every meeting as soon as it is set.",
+        a: "Yours. We book straight into your calendar, so you see every meeting as soon as it is set, with a note on who the person is and what they asked.",
+      },
+      {
+        q: "How many people will you contact each week?",
+        a: "We agree the number with you before we start, within LinkedIn's limits. You see the exact figures in your weekly report.",
+      },
+      { q: "How much does outsourced appointment setting cost?", a: costAnswer },
+      {
+        q: "How soon can we start?",
+        a: "As soon as we have agreed your ideal customer and you have approved the messages. Nothing is sent before your approval.",
+      },
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "Looking for the best B2B appointment setting services for small teams? Our B2B lead generation and appointment setting services suit some companies and not others.",
+      best: [
+        "B2B companies with a clear ideal customer",
+        "A deal size that justifies a personal, human conversation",
+        "Small teams that want meetings booked without cold calling",
+      ],
+      not: [
+        "Anyone who wants cold calling",
+        "Mass automation or bulk messaging",
+        "Anyone who needs guaranteed meetings",
+      ],
+    },
+    related: [
+      {
+        title: "Only need the LinkedIn part?",
+        body: "Personal connection requests and messages sent by hand from your profile, with a weekly report.",
+        href: "/services/linkedin-outreach",
+        label: "LinkedIn outreach services",
+      },
+      {
+        title: "Want a list for your own team?",
+        body: "Decision-makers researched by hand, each with a verified business email.",
+        href: "/services/prospect-lists",
+        label: "B2B prospect lists",
+      },
+      {
+        title: "New to Zulaiz?",
+        body: "See all three outreach services, how they work and the questions we get on every first call.",
+        href: "/",
+        label: "Zulaiz homepage",
       },
     ],
     cta: {
@@ -364,7 +544,13 @@ export const services: Service[] = [
   },
   {
     slug: "prospect-lists",
-    seoTitle: "B2B Prospect Lists, Researched by Hand",
+    seoTitle: "B2B Prospect List Building Service",
+    h1: "B2B prospect list building service, researched by hand",
+    intro:
+      "Zulaiz offers a prospect list building service for B2B companies that run their own outreach. A person researches every decision-maker to match your ideal customer, so you get B2B sales lead lists with name, job title, company, website, location and a verified business email. Start with 5 free leads to check the quality.",
+    includedTitle: "What our prospect list building service includes.",
+    quoteDetail:
+      "We start with 5 free leads that match your target, so you can check our research. After that you get a written quote based on how many contacts you need.",
     market: "outreach",
     name: "B2B Prospect Lists",
     navLabel: "Prospect Lists",
@@ -372,7 +558,7 @@ export const services: Service[] = [
     summary:
       "Decision-makers researched by hand to match your target. Each contact comes with name, job title, company, website, location and a verified business email.",
     metaDescription:
-      "B2B prospect lists researched by hand. Decision-makers matched to your target, with name, job title, company, website, location and verified email.",
+      "B2B prospect list building service. Decision-makers researched by hand to match your target, with job title, company, website and verified email.",
     icon: "contacts",
     image: {
       src: "/images/banner-prospect-lists.webp",
@@ -436,6 +622,37 @@ export const services: Service[] = [
         q: "Do you do cold calling?",
         a: "No. We only work on LinkedIn and by email.",
       },
+      {
+        q: "How much does a prospect list cost?",
+        a: "We start with 5 free leads that match your target. After that you get a written quote based on how many contacts you need.",
+      },
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "A B2B prospect list is for teams that want to do the outreach themselves.",
+      best: [
+        "Sales teams that run their own LinkedIn or email outreach",
+        "B2B companies with a clear ideal customer",
+        "Teams that want every contact checked by a person",
+      ],
+      not: [
+        "Anyone who wants us to contact the people as well. That is LinkedIn Outreach or Appointment Setting",
+        "Anyone who needs cold calling lists",
+      ],
+    },
+    related: [
+      {
+        title: "Want us to reach them too?",
+        body: "We send personal connection requests by hand from your profile and message everyone who accepts.",
+        href: "/services/linkedin-outreach",
+        label: "LinkedIn outreach services",
+      },
+      {
+        title: "Want meetings in your calendar?",
+        body: "We contact the people on LinkedIn and by email, handle replies and book the meetings for you.",
+        href: "/services/appointment-setting",
+        label: "B2B appointment setting services",
+      },
     ],
     cta: {
       title: "See 5 leads before you order a list.",
@@ -446,7 +663,12 @@ export const services: Service[] = [
   },
   {
     slug: "ecommerce-support",
-    seoTitle: "Outsourced Ecommerce Customer Support",
+    seoTitle: "Ecommerce Customer Service Outsourcing",
+    h1: "Ecommerce customer service outsourcing, run as one team",
+    intro:
+      "Zulaiz offers ecommerce customer service outsourcing for online stores. One team of named human agents handles email, live chat, where-is-my-order, returns and reviews inside your helpdesk and your Shopify, so a customer gets one answer whichever way they ask. Rates start at $7 an hour, and the first five days are free.",
+    includedTitle: "What our ecommerce customer service outsourcing covers.",
+    showPricing: true,
     market: "ecommerce",
     parts: ["wismo", "email-support", "live-chat", "returns-and-exchanges", "reviews-and-social"],
     name: "Ecommerce support",
@@ -455,7 +677,7 @@ export const services: Service[] = [
     summary:
       "Email, live chat, where-is-my-order, returns and reviews for online stores, run as one team inside your helpdesk and your Shopify, so a customer gets one answer whichever way they ask.",
     metaDescription:
-      "Ecommerce customer support: email, live chat, WISMO, returns and reviews as one team inside your Shopify and helpdesk. Named human agents from $7 an hour.",
+      "Ecommerce customer service outsourcing: email, live chat, WISMO, returns and reviews by one team inside your Shopify and helpdesk. From $7 an hour.",
     icon: "storefront",
     image: {
       src: "/images/banner-ecommerce-support.webp",
@@ -531,6 +753,37 @@ export const services: Service[] = [
         q: "Can you actually process refunds and edit orders?",
         a: "Yes, inside the policy you set. You define the limits, we work within them and bring anything outside to you with a recommendation. That is the difference between resolving a ticket and relaying it.",
       },
+      supportCostFaq,
+      supportTrialFaq,
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "Outsource ecommerce customer service when the inbox has outgrown the people answering it.",
+      best: [
+        "Shopify, WooCommerce, BigCommerce and Etsy stores",
+        "Brands that want email, chat, returns and reviews answered by one team",
+        "Stores with peaks like Black Friday that need cover for weeks, not years",
+      ],
+    },
+    related: [
+      {
+        title: "Only need the inbox?",
+        body: "A named team owns your shared inbox and replies in your voice, with a 20 minute median first response.",
+        href: "/services/email-support",
+        label: "Email support outsourcing",
+      },
+      {
+        title: "Only need chat?",
+        body: "Chat staffed for the hours your traffic converts, evenings and weekends included.",
+        href: "/services/live-chat",
+        label: "Live chat outsourcing",
+      },
+      {
+        title: "Need help behind the scenes too?",
+        body: "Product uploads, catalogue edits and price and stock changes, from the same hours as support.",
+        href: "/services/virtual-assistance",
+        label: "Virtual assistant services",
+      },
     ],
     cta: {
       title: "Want the whole inbox handled?",
@@ -543,7 +796,12 @@ export const services: Service[] = [
   },
   {
     slug: "wismo",
-    seoTitle: "WISMO Support: Order Tracking Tickets Handled",
+    seoTitle: "What Is WISMO? Meaning and How to Reduce It",
+    h1: "What is WISMO? Where is my order, answered and reduced",
+    intro:
+      "WISMO stands for \u201cWhere is my order?\u201d. It is the message a customer sends when a parcel is late or the tracking is unclear, and it is often the biggest share of an ecommerce inbox. Our WISMO support answers these tickets in minutes with the live carrier status, then reduces them with proactive delay alerts.",
+    includedTitle: "What our WISMO support includes.",
+    showPricing: true,
     market: "ecommerce",
     parent: "ecommerce-support",
     name: "WISMO and order tracking",
@@ -552,7 +810,7 @@ export const services: Service[] = [
     summary:
       "Where is my order is usually half your inbox. We answer it in minutes, then remove it with proactive delay alerts and carrier escalations.",
     metaDescription:
-      "WISMO support that answers in minutes and then removes the ticket. Live carrier lookups, proactive delay alerts and same day claims, from $7 an hour.",
+      "WISMO means \u201cWhere is my order?\u201d. See why it fills ecommerce inboxes and how our team answers and reduces WISMO tickets, from $7 an hour.",
     icon: "package",
     image: {
       src: "/images/banner-wismo.webp",
@@ -604,6 +862,44 @@ export const services: Service[] = [
         q: "Can you issue refunds or reships?",
         a: "Within limits you set. You define the policy and the value thresholds, we execute inside them, and anything outside comes to you with a recommendation attached.",
       },
+      {
+        q: "What does WISMO mean?",
+        a: "WISMO is short for \u201cWhere is my order?\u201d. Stores use it for every ticket asking where a parcel is, whether it has shipped or why tracking has not moved.",
+      },
+      {
+        q: "How do you reduce WISMO tickets?",
+        a: "We watch shipments in transit and email customers about delays before they ask. Carrier and lane data goes to your ops team monthly, so the causes get fixed rather than answered again.",
+      },
+      supportCostFaq,
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "WISMO support is for online stores where order tracking questions fill the inbox.",
+      best: [
+        "Shopify, WooCommerce, BigCommerce and Etsy stores",
+        "Brands shipping with USPS, UPS, FedEx, DHL, Royal Mail, Evri or regional couriers",
+        "Teams whose week goes on tracking questions instead of growth",
+      ],
+    },
+    related: [
+      {
+        title: "Want the whole inbox handled?",
+        body: "Email, live chat, WISMO, returns and reviews run by one team inside your Shopify and helpdesk.",
+        href: "/services/ecommerce-support",
+        label: "Ecommerce customer service outsourcing",
+      },
+      {
+        title: "Most WISMO arrives by email.",
+        body: "A named team owns your shared inbox and replies in your voice.",
+        href: "/services/email-support",
+        label: "Email support outsourcing",
+      },
+      {
+        title: "Or on chat, mid-checkout.",
+        body: "Chat staffed for the hours your traffic converts, with delivery answers in seconds.",
+        href: "/services/live-chat",
+        label: "Live chat outsourcing",
+      },
     ],
     cta: {
       title: "Want WISMO off your plate?",
@@ -616,7 +912,12 @@ export const services: Service[] = [
   },
   {
     slug: "email-support",
-    seoTitle: "Outsourced Email Support for Ecommerce Brands",
+    seoTitle: "Email Support Outsourcing Services",
+    h1: "Email support outsourcing, in your brand's voice",
+    intro:
+      "Zulaiz provides email support outsourcing for ecommerce brands and online businesses. A named team owns your shared inbox: triage, replies, escalations and reporting, in a voice that sounds like your own team. Median first response is 20 minutes, rates start at $7 an hour, and the first five days are free.",
+    includedTitle: "What our email support outsourcing includes.",
+    showPricing: true,
     market: "everyone",
     name: "Email support",
     navLabel: "Email support",
@@ -624,7 +925,7 @@ export const services: Service[] = [
     summary:
       "A trained pod owns your shared inbox. Triage, replies, escalations and reporting, in a voice indistinguishable from your own team.",
     metaDescription:
-      "Email support for ecommerce brands. A named pod owns your shared inbox and replies in your voice, with a 20 minute median first response.",
+      "Email support outsourcing for ecommerce brands. A named team owns your shared inbox and replies in your voice, with a 20 minute median first response.",
     icon: "envelope",
     image: {
       src: "/images/banner-email-support.webp",
@@ -676,6 +977,38 @@ export const services: Service[] = [
         q: "How do you keep replies on brand?",
         a: "We write a voice guide with you in the first week. Greetings, sign-offs, how much personality, what we never promise. A sample of replies is scored against it every week.",
       },
+      supportStartFaq,
+      supportCostFaq,
+      supportTrialFaq,
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "Outsource email support services when replies are slipping and hiring is slow.",
+      best: [
+        "Ecommerce brands on Gorgias, Zendesk, Freshdesk, Help Scout or plain Gmail",
+        "Teams whose shared inbox has no clear owner",
+        "Founders who still answer customer emails at night",
+      ],
+    },
+    related: [
+      {
+        title: "Want chat covered too?",
+        body: "Chat staffed for the hours your traffic converts, from the same hours as email.",
+        href: "/services/live-chat",
+        label: "Live chat outsourcing",
+      },
+      {
+        title: "Run an online store?",
+        body: "Email, chat, WISMO, returns and reviews as one team inside your Shopify.",
+        href: "/services/ecommerce-support",
+        label: "Ecommerce customer service outsourcing",
+      },
+      {
+        title: "Most of your inbox is order tracking?",
+        body: "We answer where-is-my-order in minutes, then reduce it with proactive delay alerts.",
+        href: "/services/wismo",
+        label: "WISMO support",
+      },
     ],
     cta: {
       title: "Want your inbox handled properly?",
@@ -688,7 +1021,12 @@ export const services: Service[] = [
   },
   {
     slug: "live-chat",
-    seoTitle: "Outsourced Live Chat Support for Online Stores",
+    seoTitle: "Live Chat Outsourcing & Support Services",
+    h1: "Live chat outsourcing for the hours that sell",
+    intro:
+      "Zulaiz offers live chat outsourcing for online stores and service businesses. We staff your chat during the hours your traffic converts, evenings and weekends included, and answer the sizing, stock and delivery questions that decide whether someone buys. Median pickup is 22 seconds, and rates start at $7 an hour.",
+    includedTitle: "What our live chat outsourcing includes.",
+    showPricing: true,
     market: "everyone",
     name: "Live chat",
     navLabel: "Live chat",
@@ -696,7 +1034,7 @@ export const services: Service[] = [
     summary:
       "Staffed chat during the hours your traffic converts, answering the questions that decide whether someone buys, books or enrols.",
     metaDescription:
-      "Live chat support staffed for the hours your traffic converts. Sizing, stock and delivery answers in 22 seconds, evenings and weekends included.",
+      "Live chat outsourcing for online stores. Chat staffed for the hours your traffic converts, evenings and weekends included, with a 22 second pickup.",
     icon: "chats",
     image: {
       src: "/images/banner-live-chat.webp",
@@ -748,6 +1086,38 @@ export const services: Service[] = [
         q: "Will your human agents actually know our products?",
         a: "Every human agent works from a knowledge base we build with your team, and new launches are briefed before they go live rather than after the first confused customer.",
       },
+      supportStartFaq,
+      supportCostFaq,
+      supportTrialFaq,
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "Outsource live chat support services when visitors ask questions nobody is there to answer.",
+      best: [
+        "Online stores where pre-sale questions decide the sale",
+        "Brands with evening and weekend traffic",
+        "Teams on Gorgias, Zendesk, Freshdesk, Help Scout or Intercom",
+      ],
+    },
+    related: [
+      {
+        title: "Want email covered too?",
+        body: "A named team owns your shared inbox and replies in your voice, from the same hours.",
+        href: "/services/email-support",
+        label: "Email support outsourcing",
+      },
+      {
+        title: "Run an online store?",
+        body: "Email, chat, WISMO, returns and reviews as one team inside your Shopify.",
+        href: "/services/ecommerce-support",
+        label: "Ecommerce customer service outsourcing",
+      },
+      {
+        title: "Short-term rental host?",
+        body: "Airbnb, Booking.com, Vrbo and Expedia messages from inquiry to checkout.",
+        href: "/services/guest-communication",
+        label: "Guest communication for rental hosts",
+      },
     ],
     cta: {
       title: "Want chat staffed when it actually matters?",
@@ -776,7 +1146,12 @@ export const services: Service[] = [
   },
   {
     slug: "guest-communication",
-    seoTitle: "Airbnb and Vrbo Guest Communication Service",
+    seoTitle: "Short-Term Rental Guest Communication Service",
+    h1: "Short-term rental guest communication, inquiry to checkout",
+    intro:
+      "Zulaiz handles short-term rental guest communication for Airbnb, Booking.com, Vrbo and Expedia hosts. Named human agents answer every message from first inquiry to checkout inside your PMS, send check-in details on time, coordinate cleaners and protect your reviews. Rates start at $7 an hour, and the first five days are free.",
+    includedTitle: "What our short-term rental guest communication covers.",
+    showPricing: true,
     market: "rentals",
     name: "Guest communication",
     navLabel: "Guest communication",
@@ -784,7 +1159,7 @@ export const services: Service[] = [
     summary:
       "Airbnb, Booking.com, Vrbo and Expedia messages from first enquiry to checkout, with review protection and cleaning coordination in between.",
     metaDescription:
-      "Guest communication for short-term rental hosts. Airbnb, Booking.com, Vrbo and Expedia messages, enquiry to checkout. Named human agents from $7 an hour.",
+      "Short-term rental guest communication for Airbnb, Booking.com, Vrbo and Expedia hosts. Inquiry to checkout, inside your PMS. From $7 an hour.",
     icon: "house",
     image: {
       src: "/images/banner-guest-communication.webp",
@@ -847,6 +1222,37 @@ export const services: Service[] = [
       {
         q: "Do you coordinate cleaners and maintenance?",
         a: "Yes, with the contacts you give us. We message them, confirm the job is done and tell the guest, and anything that needs money spent comes to you first.",
+      },
+      supportCostFaq,
+      supportTrialFaq,
+    ],
+    fit: {
+      title: "Who it is for.",
+      lead: "Guest communication is for hosts and property managers who cannot answer every message on time.",
+      best: [
+        "Airbnb, Booking.com, Vrbo and Expedia hosts",
+        "Property managers on Guesty, Hostaway, Smoobu, Lodgify or Hospitable",
+        "Hosts whose response rate or reviews suffer from slow replies",
+      ],
+    },
+    related: [
+      {
+        title: "Listings need updating too?",
+        body: "Rental listing updates, calendar sync checks and photo swaps across channels, from the same hours.",
+        href: "/services/virtual-assistance",
+        label: "Virtual assistant services",
+      },
+      {
+        title: "Guests write by email?",
+        body: "A named team owns your shared inbox and replies in your voice.",
+        href: "/services/email-support",
+        label: "Email support outsourcing",
+      },
+      {
+        title: "Chat on your booking site?",
+        body: "Chat staffed for the hours your visitors are deciding.",
+        href: "/services/live-chat",
+        label: "Live chat outsourcing",
       },
     ],
     cta: {
@@ -949,6 +1355,11 @@ export const services: Service[] = [
   {
     slug: "virtual-assistance",
     seoTitle: "Virtual Assistant Services from $7 an Hour",
+    h1: "Virtual assistant services for the admin you keep putting off",
+    intro:
+      "Zulaiz provides virtual assistant services for ecommerce brands, rental hosts, course creators and small businesses. A named assistant handles data entry, spreadsheets, inbox and calendar, store and listing updates, and research inside your own tools, with a written handover every day. Rates start at $7 an hour.",
+    includedTitle: "What our virtual assistant services include.",
+    showPricing: true,
     market: "everyone",
     name: "Virtual Assistance",
     navLabel: "Virtual Assistance",
@@ -956,7 +1367,7 @@ export const services: Service[] = [
     summary:
       "The daily admin that never makes it to the top of your list: data entry, spreadsheets, inbox and calendar, listing updates and research, done by a named assistant inside your own tools.",
     metaDescription:
-      "Virtual Assistance for data entry, spreadsheets, inbox and calendar, listing updates and research. Named assistants inside your own tools from $7 an hour.",
+      "Virtual assistant services for data entry, spreadsheets, inbox, calendar, store listings and research. Named assistants in your tools from $7 an hour.",
     icon: "clipboard",
     image: {
       src: "/images/banner-virtual-assistance.webp",
@@ -1028,7 +1439,21 @@ export const services: Service[] = [
         q: "Can I mix support and admin hours?",
         a: "Yes. Virtual Assistance hours come out of the same Part time, Standard or Full time package as support, so a brand can split a week between the inbox and the back office and change the split as the month goes.",
       },
+      {
+        q: "How soon can an assistant start?",
+        a: "About two days from the first call to the first task list. The first call is spent writing down the recurring work, and each task gets a short procedure before anyone touches it.",
+      },
+      supportTrialFaq,
     ],
+    fit: {
+      title: "Who it is for.",
+      lead: "A virtual assistant for ecommerce and small businesses suits anyone with recurring admin and no time for it.",
+      best: [
+        "Ecommerce brands that need product uploads, price and stock changes done",
+        "Rental hosts and course creators with listing and platform housekeeping",
+        "Founders whose inbox, calendar and spreadsheets keep slipping",
+      ],
+    },
     cta: {
       title: "Got a list of things you keep not getting to?",
       body: "Send it over or book thirty minutes. We will tell you which of it we can take, how many hours it needs and what it costs, in writing, before you commit to anything.",
@@ -1045,6 +1470,12 @@ export const services: Service[] = [
         body: "There is a page for you too: listings entered and kept current on the MLS, leads followed up in your CRM, showings scheduled and every transaction's paperwork chased to the finish.",
         href: "/services/real-estate-support",
         label: "Virtual Assistance for real estate agents",
+      },
+      {
+        title: "Run an online store?",
+        body: "Email, chat, WISMO, returns and reviews as one team, from the same hours as admin.",
+        href: "/services/ecommerce-support",
+        label: "Ecommerce customer service outsourcing",
       },
     ],
     tools: ["Google Sheets", "Google Docs", "Gmail", "Excel", "Outlook", "Notion", "Airtable", "Trello", "Asana", "ClickUp", "Shopify", "HubSpot", "QuickBooks", "Xero"],

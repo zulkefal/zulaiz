@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { featuredServices, getService, partsOf, services, toolsNamed } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { faqNode, graph, ids, serviceNode, webPageNode } from "@/lib/schema";
@@ -16,7 +16,7 @@ import { CtaBand } from "@/components/cta-band";
 import { ToolsSection } from "@/components/tools-section";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, Heading } from "@/components/ui";
-import { CTA, SUPPORT_CTA, quoteNote } from "@/lib/site";
+import { CTA, SUPPORT_CTA, quoteNote, rate, trial } from "@/lib/site";
 
 export function generateStaticParams() {
   return featuredServices.map((service) => ({ slug: service.slug }));
@@ -76,8 +76,8 @@ export default async function ServicePage({
         ]}
       />
       <PageHeader
-        title={service.name}
-        lead={service.summary}
+        title={service.h1 ?? service.name}
+        lead={service.intro ?? service.summary}
         aside={
           <dl className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:gap-5">
             {service.metrics.map((metric) => (
@@ -189,7 +189,7 @@ export default async function ServicePage({
       >
         <Container>
           <Heading className="max-w-[18ch]">
-            {outreach ? "How it works." : "How the work actually runs."}
+            {service.howTitle ?? (outreach ? "How it works." : "How the work actually runs.")}
           </Heading>
           <ol className="mt-10">
             {service.approach.map((phase, i) => (
@@ -219,7 +219,9 @@ export default async function ServicePage({
         }`}
       >
         <Container>
-          <Heading className="max-w-[18ch]">What is included.</Heading>
+          <Heading className="max-w-[22ch]">
+            {service.includedTitle ?? "What is included."}
+          </Heading>
           <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-12">
             {service.scope.map((group) => (
               <div key={group.group}>
@@ -245,6 +247,58 @@ export default async function ServicePage({
           </div>
         </Container>
       </section>
+
+      {service.fit ? (
+        <section className="border-b border-line py-20 sm:py-24">
+          <Container>
+            <Heading className="max-w-[18ch]">{service.fit.title}</Heading>
+            <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">
+              {service.fit.lead}
+            </p>
+            <div className={`mt-10 grid gap-5 ${service.fit.not ? "sm:grid-cols-2" : "max-w-[46rem]"}`}>
+              {[
+                { label: "Best for", items: service.fit.best, good: true },
+                ...(service.fit.not ? [{ label: "Not for", items: service.fit.not, good: false }] : []),
+              ].map((col) => (
+                <div key={col.label} className="rounded-card border border-line bg-raised p-7">
+                  <h3 className="text-base font-semibold">{col.label}</h3>
+                  <ul className="mt-5 grid gap-4">
+                    {col.items.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        {col.good ? (
+                          <CheckIcon weight="bold" aria-hidden className="mt-1 size-4 shrink-0 text-accent" />
+                        ) : (
+                          <XIcon weight="bold" aria-hidden className="mt-1 size-4 shrink-0 text-subtle" />
+                        )}
+                        <span className="text-base leading-relaxed text-muted">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
+      {service.explainer ? (
+        <section className="border-b border-line py-20 sm:py-24">
+          <Container>
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+              <Heading className="max-w-[18ch] lg:col-span-4">
+                {service.explainer.title}
+              </Heading>
+              <div className="grid gap-5 lg:col-span-8">
+                {service.explainer.paragraphs.map((para) => (
+                  <p key={para} className="max-w-[62ch] text-base leading-relaxed text-muted">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       {/*
         Only this service's tools, so a course creator is not shown Guesty.
@@ -346,9 +400,41 @@ export default async function ServicePage({
                 <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-muted">
                   {quoteNote}
                 </p>
+                {service.quoteDetail ? (
+                  <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted">
+                    {service.quoteDetail}
+                  </p>
+                ) : null}
               </div>
               <ButtonLink href={CTA.primaryHref} className="shrink-0">
                 {CTA.primary}
+              </ButtonLink>
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
+      {/*
+        Support pages without a rate of their own: the site-wide rate in one
+        line and a link to the packages, so the price is never a guess.
+      */}
+      {service.showPricing && !service.pricing ? (
+        <section className="border-b border-line py-20 sm:py-24">
+          <Container>
+            <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <Heading className="max-w-[20ch]">Pricing</Heading>
+                <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted">
+                  {rate.amount} {rate.unit} on the Standard and Full time
+                  packages, $8 on Part time. Every channel and admin task comes
+                  out of the same hours.
+                </p>
+                <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted">
+                  {trial.body}
+                </p>
+              </div>
+              <ButtonLink href="/pricing" variant="secondary" className="shrink-0">
+                See support pricing
               </ButtonLink>
             </div>
           </Container>

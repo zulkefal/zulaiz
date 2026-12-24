@@ -51,7 +51,7 @@ export function Heading({
   id,
   children,
 }: {
-  as?: "h1" | "h2" | "h3";
+  as?: "h1" | "h2" | "h3" | "p";
   size?: "xl" | "lg" | "md";
   className?: string;
   id?: string;

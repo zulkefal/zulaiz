@@ -44,7 +44,7 @@ export function organizationGraph() {
           caption: site.name,
         },
         image: { "@id": ids.logo },
-        description: site.description,
+        description: site.entity,
         email: site.email,
         foundingDate: "2019",
         numberOfEmployees: { "@type": "QuantitativeValue", value: 60 },

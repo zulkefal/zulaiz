@@ -14,14 +14,14 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Zulaiz | LinkedIn Outreach for B2B Companies",
+    default: "LinkedIn Lead Generation Agency for B2B | Zulaiz",
     template: "%s | Zulaiz",
   },
   description: site.description,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "Zulaiz | LinkedIn Outreach for B2B Companies",
+    title: "LinkedIn Lead Generation Agency for B2B | Zulaiz",
     description: site.description,
     url: site.url,
     images: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zulaiz | LinkedIn Outreach for B2B Companies",
+    title: "LinkedIn Lead Generation Agency for B2B | Zulaiz",
     description: site.description,
     images: ["/images/og.jpg"],
   },

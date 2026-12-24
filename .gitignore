@@ -43,3 +43,7 @@ next-env.d.ts
 
 # Original full-size image masters, kept locally
 /source-images
+
+# Local SEO reports, not part of the site
+on-page-seo-report*.csv
+zulaiz-com-all-issues-fix-prompt.md
