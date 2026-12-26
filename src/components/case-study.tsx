@@ -23,7 +23,6 @@ export function CaseStudy() {
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-muted">
               {caseStudy.body}
             </p>
-            <p className="mt-4 text-sm text-subtle">{caseStudy.note}</p>
           </div>
 
           <div className="grid gap-10 sm:grid-cols-3 sm:gap-0 lg:col-span-7 lg:self-end">

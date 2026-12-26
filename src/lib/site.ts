@@ -255,7 +255,6 @@ export const caseStudy = {
     { value: "300", label: "Accepted" },
     { value: "All 300", label: "New connections messaged" },
   ],
-  note: "Client name kept private.",
 };
 
 /*
