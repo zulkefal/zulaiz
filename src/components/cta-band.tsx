@@ -4,7 +4,7 @@ import { ButtonLink, Container, Heading } from "@/components/ui";
 /* The support pages pass their own button, so they keep the free trial. */
 export function CtaBand({
   title = "Tell us who you want to reach.",
-  body = "We research 5 decision-makers that match your target and send them to you, free. If it fits, we send a quote.",
+  body = "We research 5 decision-makers that match your target and send them to you, free. If it fits, we send a written quote at $7 per hour.",
   cta = CTA,
 }: {
   title?: string;

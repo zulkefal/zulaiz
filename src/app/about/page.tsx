@@ -13,7 +13,7 @@ import { Container, Heading } from "@/components/ui";
 
 const title = "About Zulaiz: B2B LinkedIn Outreach Team";
 const description =
-  "Zulaiz is a team of 9 in Pakistan running LinkedIn outreach, appointment setting and prospect lists for B2B companies. Customer support comes second.";
+  "Zulaiz is a team of 9 running LinkedIn outreach, appointment setting and prospect lists for B2B companies. Customer support comes second.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/about" });
 
@@ -122,8 +122,7 @@ export default function AboutPage() {
                   <Link href="/services/#other-services" className={link}>
                     other services
                   </Link>
-                  . The team is nine people in Pakistan, and we work to your
-                  time zone.
+                  . The team is nine people, and we work to your time zone.
                 </p>
               </div>
             </div>

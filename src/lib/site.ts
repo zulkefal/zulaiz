@@ -39,8 +39,6 @@ export const SUPPORT_CTA = {
   primaryHref: "/contact",
 } as const;
 
-/* Shown in place of a price on every outreach page. */
-export const quoteNote = "Tell us who you want to reach and we'll send a quote.";
 
 export const nav = [
   { href: "/", label: "Home" },
@@ -134,7 +132,7 @@ export type Service = {
   howTitle?: string;
   /* Heading over the scope, when the default "What is included." is not enough. */
   includedTitle?: string;
-  /* A second line under the quote note on a quoteOnly page. */
+  /* The whole pricing copy on a quoteOnly page: the rate, then the quote. */
   quoteDetail?: string;
   /* A "Best for / Not for" block. */
   fit?: { title: string; lead: string; best: string[]; not?: string[] };
@@ -178,7 +176,7 @@ export type Service = {
   tools?: string[];
   toolsNote?: string;
   featured: boolean;
-  /* No price on the page or in the schema: a quote instead. Outreach only. */
+  /* Rate and quote shown in the page copy, no offer in the schema. Outreach only. */
   quoteOnly?: boolean;
 };
 
@@ -225,14 +223,22 @@ const outreachFaqBase = [
   },
 ];
 
-/* Same answer everywhere the price comes up. No number until there is one. */
-const costAnswer =
-  "We start with 5 free leads that match your target, so you can check our research first. After that you get a written quote based on how many people we contact for you.";
+/*
+  The outreach rate, worded once per service. Each page's pricing section
+  and its cost FAQ use the same string, word for word, so the two (and the
+  FAQ schema built from it) can never drift apart.
+*/
+const appointmentPrice = "Appointment setting is $7 per hour. We start with 5 free leads that match your target, so you can check our research first. After that, you agree the hours with us and get a written quote for the total before we start.";
+const linkedinPrice = "LinkedIn outreach is $7 per hour. We start with 5 free leads that match your target, so you can check our research first. After that, you agree the hours with us and get a written quote for the total before we start.";
+const prospectPrice = "B2B prospect lists are researched at $7 per hour. We start with 5 free leads that match your target, so you can check our research first. After that, you agree the hours with us and get a written quote for the total before we start.";
 
 /* The homepage FAQ: the four above, plus price and fit. */
 export const outreachFaqs = [
   ...outreachFaqBase,
-  { q: "How much does it cost?", a: costAnswer },
+  {
+    q: "How much does it cost?",
+    a: "We start with 5 free leads that match your target. LinkedIn outreach and appointment setting are $7 per hour, and customer support and virtual assistance start from $7 an hour. You get a written quote for the total before we start, based on the hours you agree with us.",
+  },
   {
     q: "Who is this for, and who is it not for?",
     a: "It is for B2B companies with a clear ideal customer and a deal size worth a personal conversation. It is not for anyone who wants cold calling, mass automation or guaranteed meetings.",
@@ -283,8 +289,7 @@ export const services: Service[] = [
       "Zulaiz is a LinkedIn outreach agency for B2B companies that want done-for-you LinkedIn lead generation. As a managed LinkedIn outreach service, we research decision-makers by hand, send personal connection requests from your own profile, follow up with welcome messages, and send you a weekly report of requests, accepts and replies. You approve every message first.",
     howTitle: "How our LinkedIn outreach agency works.",
     includedTitle: "What our LinkedIn outreach services include.",
-    quoteDetail:
-      "We start with 5 free leads that match your target, so you can check our research. After that you get a written quote based on how many people we contact for you.",
+    quoteDetail: linkedinPrice,
     market: "outreach",
     name: "LinkedIn Outreach",
     navLabel: "LinkedIn Outreach",
@@ -358,7 +363,7 @@ export const services: Service[] = [
         q: "Is my LinkedIn account safe?",
         a: "We cannot promise what LinkedIn will do with any account. What we can tell you is how we work: everything is sent by hand, within LinkedIn's limits, and only after you approve the messages.",
       },
-      { q: "How much does LinkedIn outreach cost?", a: costAnswer },
+      { q: "How much does LinkedIn outreach cost?", a: linkedinPrice },
     ],
     fit: {
       title: "Who it is for.",
@@ -417,8 +422,7 @@ export const services: Service[] = [
       "Zulaiz offers B2B appointment setting services for companies that want meetings without cold calling. With our appointment setting outsourcing, we contact your target buyers on LinkedIn and by email, with every message sent by hand. We handle the replies and follow-ups, book meetings into your calendar and send you a weekly report.",
     howTitle: "How our outsourced appointment setting works.",
     includedTitle: "What our appointment setting services include.",
-    quoteDetail:
-      "We start with 5 free leads that match your target, so you can check our research. After that you get a written quote based on how many people we contact for you.",
+    quoteDetail: appointmentPrice,
     market: "outreach",
     name: "B2B Appointment Setting",
     navLabel: "Appointment Setting",
@@ -426,7 +430,7 @@ export const services: Service[] = [
     summary:
       "We contact your target buyers on LinkedIn and by email, handle the replies, follow up, and book meetings straight into your calendar.",
     metaDescription:
-      "B2B appointment setting services and outsourcing by LinkedIn and email. We contact your buyers by hand, handle replies and book meetings. No cold calling.",
+      "B2B appointment setting services by LinkedIn and email. We contact buyers by hand and book meetings. Appointment setting is $7 per hour. No cold calling.",
     icon: "calendar",
     image: {
       src: "/images/banner-appointment-setting.webp",
@@ -494,7 +498,7 @@ export const services: Service[] = [
         q: "How many people will you contact each week?",
         a: "We agree the number with you before we start, within LinkedIn's limits. You see the exact figures in your weekly report.",
       },
-      { q: "How much does outsourced appointment setting cost?", a: costAnswer },
+      { q: "How much does outsourced appointment setting cost?", a: appointmentPrice },
       {
         q: "How soon can we start?",
         a: "As soon as we have agreed your ideal customer and you have approved the messages. Nothing is sent before your approval.",
@@ -548,8 +552,7 @@ export const services: Service[] = [
     intro:
       "Zulaiz offers a prospect list building service for B2B companies that run their own outreach. A person researches every decision-maker to match your ideal customer, so you get B2B sales lead lists with name, job title, company, website, location and a verified business email. Start with 5 free leads to check the quality.",
     includedTitle: "What our prospect list building service includes.",
-    quoteDetail:
-      "We start with 5 free leads that match your target, so you can check our research. After that you get a written quote based on how many contacts you need.",
+    quoteDetail: prospectPrice,
     market: "outreach",
     name: "B2B Prospect Lists",
     navLabel: "Prospect Lists",
@@ -623,7 +626,7 @@ export const services: Service[] = [
       },
       {
         q: "How much does a prospect list cost?",
-        a: "We start with 5 free leads that match your target. After that you get a written quote based on how many contacts you need.",
+        a: prospectPrice,
       },
     ],
     fit: {
@@ -1079,7 +1082,7 @@ export const services: Service[] = [
     faq: [
       {
         q: "Can you cover nights and weekends?",
-        a: "Yes. The team is based in Pakistan and works to your time zone, so evenings, weekends and night cover are a staffing decision rather than an engineering project.",
+        a: "Yes. The team works to your time zone, so evenings, weekends and night cover are a staffing decision rather than an engineering project.",
       },
       {
         q: "Will your human agents actually know our products?",
@@ -2068,7 +2071,7 @@ export const included = [
 export const callExpectations = [
   "We read who you want to reach and ask about anything that is unclear",
   "You get 5 leads: name, job title, company, website, location and verified business email",
-  "If you want more, we send a quote. Asking about customer support? Pick it in the form and we reply with hours and cost",
+  "If you want more, we send a written quote at $7 per hour. Asking about customer support? Pick it in the form and we reply with hours and cost",
 ];
 
 export const rateNotes = [
@@ -2285,6 +2288,6 @@ export const teamFacts = [
   },
   {
     value: "9",
-    label: "People on the team, based in Pakistan",
+    label: "People on the team",
   },
 ];

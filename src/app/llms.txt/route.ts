@@ -15,12 +15,12 @@ const lead = [
   {
     label: "B2B appointment setting services",
     path: "/services/appointment-setting",
-    text: "Outsourced appointment setting by LinkedIn and email, meetings booked into your calendar.",
+    text: "Outsourced appointment setting by LinkedIn and email, meetings booked into your calendar. Appointment setting is $7 per hour.",
   },
   {
     label: "LinkedIn outreach services",
     path: "/services/linkedin-outreach",
-    text: "Personal connection requests and messages sent by hand from your profile.",
+    text: "Personal connection requests and messages sent by hand from your profile. LinkedIn outreach is $7 per hour.",
   },
   {
     label: "All services",
@@ -39,7 +39,7 @@ export function GET() {
   const body = [
     "# Zulaiz",
     "",
-    "> Zulaiz is a LinkedIn lead generation agency for B2B companies. Manual LinkedIn outreach, B2B appointment setting and hand-researched prospect lists, sent by hand with no bots and no cold calling. Start with 5 free leads, then a written quote.",
+    "> Zulaiz is a LinkedIn lead generation agency for B2B companies. Manual LinkedIn outreach, B2B appointment setting and hand-researched prospect lists, sent by hand with no bots and no cold calling. Start with 5 free leads. LinkedIn outreach and appointment setting are $7 per hour.",
     "",
     "## Services",
     "",
@@ -53,7 +53,7 @@ export function GET() {
     "## Company",
     "",
     line("About Zulaiz", "/about", "Who we are and how we work."),
-    line("Contact", "/contact", "Ask for 5 free leads or a quote."),
+    line("Contact", "/contact", "Ask for 5 free leads, or a written quote at $7 per hour."),
     "",
   ].join("\n");
 

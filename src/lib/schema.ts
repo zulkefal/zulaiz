@@ -204,7 +204,7 @@ export function serviceNode(service: Service) {
         })),
       })),
     },
-    /* Outreach is quoted per client, so it carries no price at all. */
+    /* Outreach states its rate in the copy; the schema carries no offer for it. */
     ...(service.quoteOnly
       ? {}
       : { offers: hourlyOffer(path, service.pricing?.rate ?? rate.amount) }),

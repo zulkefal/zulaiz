@@ -10,7 +10,7 @@ import { Container, Heading } from "@/components/ui";
 
 const title = "Contact Us: Get 5 Free B2B Leads";
 const description =
-  "Tell us who you want to reach and we send 5 free leads with name, job title, company, website, location and verified email. Then a quote if it fits.";
+  "Tell us who you want to reach and we send 5 free leads with name, job title, company, website, location and verified email. Then a quote at $7 per hour.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/contact" });
 

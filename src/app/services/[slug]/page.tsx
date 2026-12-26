@@ -16,7 +16,7 @@ import { CtaBand } from "@/components/cta-band";
 import { ToolsSection } from "@/components/tools-section";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, Heading } from "@/components/ui";
-import { CTA, SUPPORT_CTA, quoteNote, rate, trial } from "@/lib/site";
+import { CTA, SUPPORT_CTA, rate, trial } from "@/lib/site";
 
 export function generateStaticParams() {
   return featuredServices.map((service) => ({ slug: service.slug }));
@@ -388,7 +388,7 @@ export default async function ServicePage({
       ) : null}
 
       {/*
-        Outreach has no published price. The quote line takes the place of
+        Outreach shows its hourly rate and the quote wording here, in place of
         the pricing cards, on the same plain background.
       */}
       {service.quoteOnly ? (
@@ -397,14 +397,9 @@ export default async function ServicePage({
             <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <Heading className="max-w-[20ch]">Pricing</Heading>
-                <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-muted">
-                  {quoteNote}
+                <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted">
+                  {service.quoteDetail}
                 </p>
-                {service.quoteDetail ? (
-                  <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-muted">
-                    {service.quoteDetail}
-                  </p>
-                ) : null}
               </div>
               <ButtonLink href={CTA.primaryHref} className="shrink-0">
                 {CTA.primary}
