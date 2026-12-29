@@ -13,7 +13,7 @@ import { Container, Heading } from "@/components/ui";
 
 const homeTitle = "LinkedIn Lead Generation Agency for B2B | Zulaiz";
 const homeDescription =
-  "LinkedIn lead generation agency for B2B companies. Manual outreach, appointment setting and prospect lists, sent by hand. No bots. Start with 5 free leads.";
+  "Zulaiz is a LinkedIn lead generation agency for B2B companies. Requests and messages sent by hand from your profile. No bots, no cold calling. $7 per hour.";
 
 export const metadata: Metadata = pageMetadata({
   title: homeTitle,

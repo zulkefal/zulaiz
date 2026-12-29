@@ -5,19 +5,31 @@ import { canonicalPath } from "@/lib/seo";
 /* Emitted as a file at build time, since the site is a static export. */
 export const dynamic = "force-static";
 
+/*
+  The date each page's content last really changed: its title, description,
+  body text or images, not the header or footer. Worked out on 2026-12-29 by
+  building every commit since September and comparing the pages. Update a
+  page's date here when you change what it says.
+*/
 const lastModified: Record<string, string> = {
-  "/about": "2026-12-24",
-  "": "2026-12-24",
-  "/services/appointment-setting": "2026-12-24",
-  "/services/linkedin-outreach": "2026-12-24",
-  "/services/prospect-lists": "2026-12-24",
+  "": "2026-12-29",
+  "/services": "2026-12-27",
+  "/pricing": "2026-11-28",
+  "/about": "2026-12-27",
+  "/contact": "2026-12-27",
+  "/services/linkedin-outreach": "2026-12-27",
+  "/services/appointment-setting": "2026-12-27",
+  "/services/prospect-lists": "2026-12-27",
   "/services/ecommerce-support": "2026-12-24",
   "/services/wismo": "2026-12-24",
   "/services/email-support": "2026-12-24",
-  "/services/live-chat": "2026-12-24",
+  "/services/live-chat": "2026-12-27",
   "/services/guest-communication": "2026-12-24",
-  "/services/virtual-assistance": "2026-12-24",
+  "/services/student-support": "2026-12-22",
   "/services/ecommerce-virtual-assistant": "2026-12-24",
+  "/services/virtual-assistance": "2026-12-24",
+  "/services/notary-support": "2026-12-22",
+  "/services/real-estate-support": "2026-12-22",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -36,10 +48,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     sitemap Google will not index.
   */
   /*
-    lastmod is set by hand, only for pages whose content really changed on
-    that date. new Date() here would mean the build time, so every page would
-    claim to change on every deploy, and Google ignores a lastmod that always
-    moves. Update the date here when you change a page's copy.
+    lastmod is set by hand from the dates above. new Date() here would mean
+    the build time, so every page would claim to change on every deploy, and
+    Google ignores a lastmod that always moves.
   */
   return routes.map((route) => ({
     url: `${site.url}${canonicalPath(route)}`,
