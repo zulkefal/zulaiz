@@ -5,6 +5,12 @@ on:
     branches: [main]
   # Lets you redeploy from the Actions tab without pushing a commit.
   workflow_dispatch:
+  # Publishes blog posts on their date. Runs every night at 00:05 in Pakistan
+  # (19:05 UTC), but the "due" job below stops it unless a post in
+  # src/content/blog is dated that day, so nothing deploys on other nights.
+  # GitHub may start scheduled runs some minutes late.
+  schedule:
+    - cron: "5 19 * * *"
 
 permissions:
   contents: read
@@ -18,7 +24,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A push or a manual run always deploys. The nightly run deploys only when
+  # a post's date is today in Pakistan time, the same clock the build uses to
+  # decide which posts are published.
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today=$(TZ=Asia/Karachi date +%F)
+          if grep -rEq "^[[:space:]]*date: \"$today\"" src/content/blog; then
+            echo "A post is dated $today. Deploying."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No post is dated $today. Nothing to deploy."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: due
+    if: needs.due.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
