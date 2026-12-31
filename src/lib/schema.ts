@@ -1,3 +1,4 @@
+import type { Author } from "@/lib/blog";
 import { commitments, markets, rate, site, ticketBundle, type Service } from "@/lib/site";
 import { canonicalPath } from "@/lib/seo";
 
@@ -21,6 +22,7 @@ export const ids = {
   breadcrumb: (path: string) => `${absoluteUrl(path)}#breadcrumb`,
   service: (path: string) => `${absoluteUrl(path)}#service`,
   faq: (path: string) => `${absoluteUrl(path)}#faq`,
+  article: (path: string) => `${absoluteUrl(path)}#article`,
 };
 
 const context = "https://schema.org";
@@ -248,6 +250,53 @@ export function pricingServiceNode() {
         },
       })),
     },
+  };
+}
+
+/*
+  One blog article. The author is the team, published under the company,
+  and the page it lives on is its main entity's home. Dates are plain
+  YYYY-MM-DD, which schema.org accepts as ISO 8601.
+*/
+export function articleNode({
+  path,
+  headline,
+  description,
+  datePublished,
+  dateModified,
+  author,
+  image,
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified?: string;
+  author: Author;
+  image: string;
+}) {
+  return {
+    "@type": "BlogPosting",
+    "@id": ids.article(path),
+    headline,
+    description,
+    url: absoluteUrl(path),
+    datePublished,
+    dateModified: dateModified ?? datePublished,
+    inLanguage: "en",
+    image: `${site.url}${image}`,
+    author: {
+      "@type": "Person",
+      "@id": `${site.url}/#person-${author.slug}`,
+      name: author.name,
+      ...(author.role ? { jobTitle: author.role } : {}),
+      image: `${site.url}${author.image}`,
+      ...(author.linkedin ? { url: author.linkedin, sameAs: [author.linkedin] } : {}),
+      worksFor: { "@id": ids.organization },
+    },
+    publisher: { "@id": ids.organization },
+    mainEntityOfPage: { "@id": ids.webpage(path) },
+    isPartOf: { "@id": ids.website },
   };
 }
 

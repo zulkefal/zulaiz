@@ -1,4 +1,5 @@
 import { featuredServices, site } from "@/lib/site";
+import { postPath, publishedPosts } from "@/lib/blog";
 import { canonicalPath } from "@/lib/seo";
 
 /* Written to out/llms.txt at build time, since the site is a static export. */
@@ -50,6 +51,14 @@ export function GET() {
     "",
     ...other.map((s) => line(s.name, s.href, s.metaDescription ?? s.summary)),
     "",
+    ...(publishedPosts().length
+      ? [
+          "## Guides",
+          "",
+          ...publishedPosts().map((post) => line(post.title, postPath(post), post.summary)),
+          "",
+        ]
+      : []),
     "## Company",
     "",
     line("About Zulaiz", "/about", "Who we are and how we work."),

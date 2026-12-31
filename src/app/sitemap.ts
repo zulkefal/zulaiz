@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { featuredServices, site } from "@/lib/site";
+import { postPath, publishedPosts } from "@/lib/blog";
 import { canonicalPath } from "@/lib/seo";
 
 /* Emitted as a file at build time, since the site is a static export. */
@@ -33,12 +34,24 @@ const lastModified: Record<string, string> = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  /*
+    Blog dates come from the posts themselves: a post's lastmod is its
+    update date or publish date, and the index changes whenever the newest
+    post goes live. Only published posts are listed.
+  */
+  const posts = publishedPosts();
+  for (const post of posts) lastModified[postPath(post)] = post.updated ?? post.date;
+  if (posts.length) {
+    lastModified["/blog"] = posts.map((p) => p.updated ?? p.date).sort().reverse()[0];
+  }
+
   const routes = [
     "",
     "/services",
     "/pricing",
     "/about",
     "/contact",
+    ...(posts.length ? ["/blog", ...posts.map(postPath)] : []),
     ...featuredServices.map((s) => `/services/${s.slug}`),
   ];
 
