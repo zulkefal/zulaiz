@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { InstagramLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretDownIcon, InstagramLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react/dist/ssr";
 import { CTA, menuGroups, nav, site } from "@/lib/site";
 import { Container } from "@/components/ui";
 import { Logo } from "@/components/logo";
+import { FooterWordmark } from "@/components/footer-wordmark";
 
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line bg-sunken">
-      <Container className="py-14">
+      <Container className="pb-6 pt-14 sm:pb-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-8">
           <div>
             <Logo />
@@ -57,26 +58,47 @@ export function SiteFooter() {
               <ul className="mt-4 grid gap-2.5">
                 {group.items.filter((item) => item.footer !== false).map((item) => (
                   <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-sm text-muted transition-colors hover:text-accent"
-                    >
-                      {item.label}
-                    </Link>
                     {item.parts?.length ? (
-                      <ul className="mt-2 grid gap-1.5 border-l border-line pl-3">
-                        {item.parts.map((part) => (
-                          <li key={part.slug}>
+                      /* Closed until clicked. The door page itself is the
+                         first link inside, so the footer still links to it. */
+                      <details className="group">
+                        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm text-sm text-muted transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+                          {item.label}
+                          <CaretDownIcon
+                            weight="bold"
+                            aria-hidden
+                            className="size-3.5 transition-transform duration-200 group-open:rotate-180"
+                          />
+                        </summary>
+                        <ul className="mt-2 grid gap-1.5 border-l border-line pl-3">
+                          <li>
                             <Link
-                              href={part.href}
+                              href={item.href}
                               className="text-sm text-subtle transition-colors hover:text-accent"
                             >
-                              {part.navLabel}
+                              Overview
                             </Link>
                           </li>
-                        ))}
-                      </ul>
-                    ) : null}
+                          {item.parts.map((part) => (
+                            <li key={part.slug}>
+                              <Link
+                                href={part.href}
+                                className="text-sm text-subtle transition-colors hover:text-accent"
+                              >
+                                {part.navLabel}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="text-sm text-muted transition-colors hover:text-accent"
+                      >
+                        {item.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -127,6 +149,8 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+
+        <FooterWordmark text={site.name} />
       </Container>
     </footer>
   );

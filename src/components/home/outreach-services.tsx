@@ -4,6 +4,7 @@ import { doorsFor, outreachMarket } from "@/lib/site";
 import { Container, Heading, TextLink } from "@/components/ui";
 import { ServiceIcon } from "@/components/service-icon";
 import { Reveal } from "@/components/reveal";
+import { Spotlight } from "@/components/motion/spotlight";
 
 /*
   The three outreach services, LinkedIn Outreach first and widest. Customer
@@ -32,14 +33,17 @@ export function OutreachServices() {
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
           {services.map((service, i) => (
-            <Reveal key={service.slug} delay={i * 0.05}>
+            <Reveal key={service.slug} delay={i * 0.08} className="h-full">
+              <Spotlight className="h-full rounded-card transition-transform duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1.5">
               <Link
                 href={service.href}
-                className={`group flex h-full flex-col rounded-card border border-line bg-raised p-7 transition-colors duration-300 hover:border-accent-line ${
+                className={`group flex h-full flex-col rounded-card border border-line bg-raised p-7 transition-[border-color,box-shadow] duration-300 hover:border-accent-line hover:shadow-[0_30px_60px_-32px_hsl(var(--shadow-tint)/0.5)] ${
                   i === 0 ? "accent-wash" : ""
                 }`}
               >
-                <ServiceIcon name={service.icon} className="size-7 text-accent" />
+                <span className="grid size-12 place-items-center rounded-xl bg-accent-soft transition-[scale,rotate,background-color] duration-300 ease-[var(--ease-out-soft)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-accent [&>svg]:transition-colors group-hover:[&>svg]:text-accent-contrast">
+                  <ServiceIcon name={service.icon} className="size-6 text-accent" />
+                </span>
                 <h3 className="mt-5 text-xl font-semibold">{service.name}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{service.summary}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-accent">
@@ -50,6 +54,7 @@ export function OutreachServices() {
                   />
                 </span>
               </Link>
+              </Spotlight>
             </Reveal>
           ))}
         </div>

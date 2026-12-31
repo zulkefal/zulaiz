@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { CaretDownIcon, ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { CTA, menuGroups, nav } from "@/lib/site";
 import { Logo } from "@/components/logo";
@@ -168,8 +168,10 @@ export function SiteHeader() {
 
   /* Motion's scroll value rather than a scroll listener, so this never
      re-renders on every frame. */
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => setLifted(y > 8));
+  /* Reading progress along the header's bottom edge. */
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
   return (
     <header
@@ -177,6 +179,13 @@ export function SiteHeader() {
         lifted ? "border-line bg-surface/85 backdrop-blur-xl" : "border-transparent"
       }`}
     >
+      <motion.span
+        aria-hidden
+        style={{ scaleX: progress }}
+        className={`absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent transition-opacity duration-300 ${
+          lifted ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-8 px-5 sm:px-8">
         <Logo />
 

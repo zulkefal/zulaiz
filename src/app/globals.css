@@ -163,12 +163,122 @@
       radial-gradient(90% 80% at 0% 100%, var(--accent-soft), transparent 55%);
   }
 
+  /*
+    MOTION
+    Entrance motion is CSS, so it runs on first paint without waiting for
+    JavaScript, and only transform and opacity move. Everything here is
+    switched off under prefers-reduced-motion at the end of this layer.
+  */
+
+  /* Headline words rise out of a mask, one after another. The delay is set
+     inline per word by <Words>. */
+  @keyframes word-in {
+    from { transform: translateY(110%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  .animate-word {
+    animation: word-in 0.9s var(--ease-out-soft) both;
+  }
+
+  /* Blocks under a headline: up and in. */
+  @keyframes rise {
+    from { transform: translateY(18px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  .animate-rise {
+    animation: rise 0.8s var(--ease-out-soft) both;
+  }
+
+  /* Hero picture: settles from a slight zoom. No fade: it is usually the
+     page's largest paint, and it should count from the first frame. */
+  @keyframes settle {
+    from { transform: scale(1.1); }
+    to   { transform: scale(1); }
+  }
+  .animate-settle {
+    animation: settle 1.4s var(--ease-out-soft) both;
+  }
+
+  /* Slow ambient glow behind heroes. Two blobs drift on different clocks so
+     the pattern never visibly repeats. */
+  @keyframes drift-a {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(6%, 8%, 0) scale(1.15); }
+    100% { transform: translate3d(-4%, 2%, 0) scale(0.95); }
+  }
+  @keyframes drift-b {
+    0%   { transform: translate3d(0, 0, 0) scale(1.1); }
+    50%  { transform: translate3d(-8%, -6%, 0) scale(0.9); }
+    100% { transform: translate3d(5%, -2%, 0) scale(1.05); }
+  }
+  .animate-drift-a { animation: drift-a 18s ease-in-out infinite alternate; }
+  .animate-drift-b { animation: drift-b 23s ease-in-out infinite alternate; }
+
+  /* Floating chips bob gently. */
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .animate-bob { animation: bob 5s ease-in-out infinite; }
+
+  /* Live dot: a ring that grows and fades. */
+  @keyframes ping-soft {
+    0%   { transform: scale(1); opacity: 0.7; }
+    80%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+  .animate-ping-soft { animation: ping-soft 1.8s var(--ease-out-soft) infinite; }
+
+  /* Light sweeping across the primary button on hover. */
+  .btn-shine {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.28) 48%,
+      transparent 66%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.75s var(--ease-out-soft);
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* Section headings rise as they scroll into view, where the browser
+     supports scroll-driven animation. Elsewhere they are simply there. */
+  @supports (animation-timeline: view()) {
+    .scroll-rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .animate-track,
     .animate-cue,
     .animate-orbit,
-    .animate-orbit-reverse {
+    .animate-orbit-reverse,
+    .animate-word,
+    .animate-rise,
+    .animate-settle,
+    .animate-drift-a,
+    .animate-drift-b,
+    .animate-bob,
+    .animate-ping-soft,
+    .scroll-rise {
       animation: none;
+    }
+    .btn-shine::after {
+      display: none;
     }
     *,
     *::before,

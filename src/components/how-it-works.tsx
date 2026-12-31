@@ -1,6 +1,6 @@
 import { CTA, howItWorks } from "@/lib/site";
 import { ButtonLink, Container, Heading } from "@/components/ui";
-import { Reveal } from "@/components/reveal";
+import { StepsRail } from "@/components/steps-rail";
 
 /*
   The four outreach steps, on the homepage. Same layout as
@@ -30,28 +30,7 @@ export function HowItWorks({
             </div>
           </div>
 
-          <ol className="lg:col-span-7">
-            {howItWorks.map((step, i) => (
-              <Reveal
-                key={step.title}
-                delay={i * 0.05}
-                as="li"
-                className={`grid grid-cols-[2.5rem_1fr] gap-5 py-7 ${
-                  i > 0 ? "border-t border-line" : "lg:pt-0"
-                }`}
-              >
-                <span aria-hidden className="font-mono text-sm text-subtle tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-xl font-semibold">{step.title}</h3>
-                  <p className="mt-2.5 max-w-[52ch] text-base leading-relaxed text-muted">
-                    {step.body}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+          <StepsRail steps={howItWorks} className="lg:col-span-7" />
         </div>
       </Container>
     </section>

@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { faqNode, graph, ids, webPageNode } from "@/lib/schema";
 import { JsonLd } from "@/components/json-ld";
 import { Hero } from "@/components/home/hero";
+import { ProofTicker } from "@/components/home/proof-ticker";
 import { CaseStudy } from "@/components/case-study";
 import { OutreachServices } from "@/components/home/outreach-services";
 import { HowItWorks } from "@/components/how-it-works";
@@ -44,6 +45,7 @@ export default function HomePage() {
         )}
       />
       <Hero />
+      <ProofTicker />
       <CaseStudy />
       <OutreachServices />
       <HowItWorks title="How our LinkedIn lead generation agency works." />

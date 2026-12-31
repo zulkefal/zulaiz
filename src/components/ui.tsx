@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { CountUp } from "@/components/motion/count-up";
 
 export function Container({
   className = "",
@@ -65,8 +66,11 @@ export function Heading({
     lg: "text-[2rem] leading-[1.1] sm:text-[2.75rem] sm:leading-[1.08] font-semibold",
     md: "text-2xl sm:text-[1.75rem] font-semibold",
   }[size];
+  /* Section headings rise as they scroll in. Not the page's h1, which is
+     already on screen when the page opens. */
+  const motion = Tag === "h2" ? "scroll-rise" : "";
   return (
-    <Tag id={id} className={`${scale} ${className}`}>
+    <Tag id={id} className={`${scale} ${motion} ${className}`}>
       {children}
     </Tag>
   );
@@ -93,9 +97,9 @@ const base =
 
 const variants = {
   primary:
-    "rounded-full bg-accent px-5 py-3 text-sm text-accent-contrast hover:bg-accent-hover",
+    "btn-shine rounded-full bg-accent px-5 py-3 text-sm text-accent-contrast hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_14px_30px_-14px_var(--accent)]",
   secondary:
-    "rounded-full border border-line-strong bg-raised px-5 py-3 text-sm text-text hover:border-accent hover:text-accent",
+    "rounded-full border border-line-strong bg-raised px-5 py-3 text-sm text-text hover:-translate-y-0.5 hover:border-accent hover:text-accent",
   link: "text-sm text-accent hover:text-accent-hover",
 } as const;
 
@@ -167,7 +171,7 @@ export function Metric({
   return (
     <div className={className}>
       <div className="font-mono text-3xl font-medium tracking-tight text-text sm:text-4xl">
-        {value}
+        <CountUp value={value} />
       </div>
       <p className="mt-2 max-w-[24ch] text-sm leading-snug text-muted">{label}</p>
     </div>
